@@ -212,7 +212,7 @@ return <div className="english-room">
 
 
 type MQ={id:string;unit:string;level:string;kind:string;prompt:string;choices:string[];answer:number;explain:string};
-const mathBank:MQ[]=[
+const mathBank:MQ[]=([
 ["f1","분수의 나눗셈","기본","계산","3/4 ÷ 1/2의 값은?",["3/8","1","1과 1/2","2"],2,"나누는 수의 역수를 곱해 3/4 × 2/1 = 6/4 = 1과 1/2입니다."],
 ["f2","분수의 나눗셈","응용","문장제","리본 2와 1/2 m를 1/4 m씩 자르면 몇 조각인가요?",["5","8","10","12"],2,"2와 1/2 ÷ 1/4 = 5/2 × 4 = 10조각입니다."],
 ["f3","분수의 나눗셈","사고력","추론","어떤 수를 2/3으로 나누었더니 3/2입니다. 어떤 수일까요?",["1","2/3","3/4","1과 1/3"],0,"어떤 수 = 3/2 × 2/3 = 1입니다."],
@@ -237,7 +237,7 @@ const mathBank:MQ[]=[
 ["p2","비례식과 비례배분","응용","비례배분","사탕 30개를 2:3으로 나눌 때 큰 쪽은 몇 개인가요?",["12","15","18","20"],2,"전체 5부분 중 한 부분은 6개이므로 큰 쪽은 18개입니다."],
 ["p3","비례식과 비례배분","사고력","추론","두 수의 비가 4:5이고 작은 수가 28이면 큰 수는?",["30","32","35","40"],2,"4부분이 28이므로 한 부분은 7, 큰 수는 35입니다."],
 ["p4","비례식과 비례배분","응용","계산","3:7 = □:21에서 □는?",["6","9","12","15"],1,"7이 21이 되려면 3배이므로 3도 3배인 9입니다."]
-].map(x=>({id:x[0],unit:x[1],level:x[2],kind:x[3],prompt:x[4],choices:x[5],answer:x[6],explain:x[7]}));
+] as [string,string,string,string,string,string[],number,string][]).map(x=>({id:x[0],unit:x[1],level:x[2],kind:x[3],prompt:x[4],choices:x[5],answer:x[6],explain:x[7]}));
 type MathAttempt={id:string;date:string;unit:string;score:number;total:number;wrong:string[];questionIds:string[]};
 const MATH_KEY="baeeumon-math-history-v1";
 function MathLearningRoom(){
