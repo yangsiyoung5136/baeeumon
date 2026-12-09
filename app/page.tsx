@@ -26,31 +26,109 @@ const questions = [
 ];
 
 
-const koreanQuestions = [
-  { q: "글에서 도시의 나무가 하는 역할로 알맞지 않은 것은 무엇인가요?", choices: ["그늘을 만들어 준다.", "공기를 깨끗하게 하는 데 도움을 준다.", "여러 생물의 보금자리가 된다.", "도시의 모든 교통 문제를 해결한다."], answer: 3, explain: "글에서는 나무가 그늘을 만들고 공기를 정화하며 생물의 보금자리가 된다고 했어요. 교통 문제를 모두 해결한다는 내용은 나오지 않습니다." },
-  { q: "나무가 많은 곳이 주변보다 시원할 수 있는 까닭은 무엇인가요?", choices: ["나무가 햇빛을 가리고 잎에서 수분을 내보내기 때문에", "나무가 자동차의 속도를 늦추기 때문에", "나무가 비를 전혀 내리지 않게 하기 때문에", "나무가 땅속의 열을 모두 없애기 때문에"], answer: 0, explain: "나뭇잎은 햇빛을 가려 그늘을 만들고, 잎에서 물이 수증기로 바뀌는 과정도 주변을 시원하게 하는 데 도움을 줍니다." },
-  { q: "글의 내용으로 보아 도시의 나무가 줄어들면 생길 수 있는 일은 무엇인가요?", choices: ["새와 곤충이 머물 곳이 더 많아진다.", "여름철 그늘이 줄어들 수 있다.", "공기가 저절로 깨끗해진다.", "도시의 모든 생물이 사라진다."], answer: 1, explain: "나무가 줄어들면 나무가 만들어 주던 그늘도 줄어들 수 있어요. 다만 모든 생물이 사라진다고 단정할 수는 없습니다." },
-  { q: "글쓴이가 이 글을 쓴 목적으로 가장 알맞은 것은 무엇인가요?", choices: ["나무의 종류를 이름순으로 소개하려고", "도시의 나무가 주는 이점을 설명하고 잘 가꾸자고 알리려고", "나무를 베는 방법을 안내하려고", "도시 건물의 높이를 비교하려고"], answer: 1, explain: "글은 도시의 나무가 사람과 생물, 환경에 주는 여러 이점을 설명하고 나무를 잘 가꾸는 일이 중요하다는 점을 전합니다." },
-  { q: "글의 내용과 일치하는 것은 무엇인가요?", choices: ["도시의 나무는 사람에게만 도움이 된다.", "나무는 공기와 생태계에 아무런 영향을 주지 않는다.", "가로수와 공원의 나무는 도시 환경을 더 쾌적하게 만드는 데 도움을 준다.", "나무는 심은 뒤 돌보지 않아도 항상 건강하게 자란다."], answer: 2, explain: "가로수와 공원의 나무는 그늘과 깨끗한 공기를 제공하고 생물의 서식 공간이 되어 도시 환경을 쾌적하게 합니다." }
+type KoreanQuestion = { q: string; choices: string[]; answer: number; explain: string };
+type KoreanLesson = { id: string; category: string; title: string; paragraphs: string[]; questions: KoreanQuestion[] };
+
+const koreanLessons: KoreanLesson[] = [
+  {
+    id: "environment", category: "환경", title: "도시의 나무는 왜 필요할까?",
+    paragraphs: [
+      "도시에는 높은 건물과 넓은 도로가 많습니다. 편리한 생활을 할 수 있지만, 여름에는 아스팔트와 건물이 햇빛을 받아 주변이 무척 더워지기도 합니다. 이때 가로수와 공원의 나무는 도시를 쾌적하게 만드는 중요한 역할을 합니다.",
+      "나무는 넓은 잎으로 햇빛을 가려 그늘을 만들어 줍니다. 또 잎에서는 물이 수증기로 바뀌어 공기 중으로 나가는데, 이 과정은 주변의 열을 낮추는 데 도움을 줍니다. 나무는 먼지를 붙잡고 공기를 깨끗하게 하는 데에도 보탬이 됩니다. 새와 곤충에게는 먹이와 쉴 곳을 제공하는 보금자리가 되기도 합니다.",
+      "하지만 도로를 넓히거나 건물을 짓는 과정에서 도시의 나무가 줄어들 수 있습니다. 나무가 사라지면 그늘이 줄고, 동물이 살아갈 공간도 좁아질 수 있습니다. 나무를 심는 것뿐 아니라 잘 자라도록 돌보는 일도 중요합니다. 우리 주변의 나무를 아끼고 가꾸는 작은 실천이 더 살기 좋은 도시를 만드는 데 도움이 됩니다."
+    ],
+    questions: [
+      {q:"글에서 도시의 나무가 하는 역할로 알맞지 않은 것은 무엇인가요?",choices:["그늘을 만들어 준다.","공기를 깨끗하게 하는 데 도움을 준다.","여러 생물의 보금자리가 된다.","도시의 모든 교통 문제를 해결한다."],answer:3,explain:"나무는 그늘과 깨끗한 공기, 생물의 보금자리를 제공하지만 교통 문제를 모두 해결하지는 않습니다."},
+      {q:"나무가 많은 곳이 주변보다 시원할 수 있는 까닭은 무엇인가요?",choices:["햇빛을 가리고 잎에서 수분을 내보내기 때문에","자동차의 속도를 늦추기 때문에","비가 전혀 내리지 않게 하기 때문에","땅속의 열을 모두 없애기 때문에"],answer:0,explain:"나뭇잎은 햇빛을 가리고, 잎에서 물이 수증기로 바뀌는 과정은 주변을 시원하게 하는 데 도움을 줍니다."},
+      {q:"도시의 나무가 줄어들면 생길 수 있는 일은 무엇인가요?",choices:["새와 곤충의 보금자리가 늘어난다.","여름철 그늘이 줄어들 수 있다.","공기가 저절로 깨끗해진다.","모든 생물이 사라진다."],answer:1,explain:"나무가 줄어들면 나무가 만들어 주던 그늘과 동물의 서식 공간도 줄어들 수 있습니다."},
+      {q:"글쓴이가 이 글을 쓴 목적으로 가장 알맞은 것은 무엇인가요?",choices:["나무의 종류를 이름순으로 소개하려고","도시 나무의 이점을 설명하고 잘 가꾸자고 알리려고","나무를 베는 방법을 안내하려고","건물의 높이를 비교하려고"],answer:1,explain:"글은 도시 나무가 환경과 사람에게 주는 이점을 설명하고 나무를 돌보는 일이 중요하다고 말합니다."},
+      {q:"글의 내용과 일치하는 것은 무엇인가요?",choices:["도시의 나무는 사람에게만 도움이 된다.","나무는 생태계에 영향을 주지 않는다.","가로수와 공원의 나무는 도시를 쾌적하게 만드는 데 도움을 준다.","나무는 심은 뒤 돌보지 않아도 항상 건강하다."],answer:2,explain:"가로수와 공원의 나무는 그늘, 공기 정화, 생물의 서식 공간을 제공해 도시 환경에 도움을 줍니다."}
+    ]
+  },
+  {
+    id: "science", category: "과학", title: "구름은 어떻게 비가 될까?",
+    paragraphs: [
+      "하늘에 떠 있는 구름은 작고 가벼운 물방울이나 얼음 알갱이로 이루어져 있습니다. 햇빛을 받은 강과 바다, 땅의 물은 수증기가 되어 공기 중으로 올라갑니다. 눈에 보이지 않는 수증기가 높은 곳에서 차가운 공기를 만나면 작은 물방울로 변하기 시작합니다.",
+      "작은 물방울들은 공기 중의 먼지 같은 아주 작은 알갱이에 달라붙어 구름을 만듭니다. 구름 속에서 물방울이 서로 부딪치고 합쳐지면 점점 커지고 무거워집니다. 물방울이 공기 중에 떠 있기 어려울 만큼 무거워지면 땅으로 떨어지는데, 이것이 비입니다. 기온이 매우 낮으면 눈이나 얼음 알갱이로 내릴 수도 있습니다.",
+      "비는 땅과 강, 식물에 물을 공급해 생물이 살아가는 데 꼭 필요합니다. 비가 내린 뒤 물은 강을 따라 바다로 흘러가거나 땅속으로 스며듭니다. 그리고 햇빛을 받아 다시 수증기가 되기도 합니다. 이처럼 물은 여러 상태와 장소를 오가며 계속 순환합니다."
+    ],
+    questions: [
+      {q:"물의 수증기가 작은 물방울로 변하는 과정은 무엇인가요?",choices:["증발","응결","녹음","얼음"],answer:1,explain:"수증기가 차가워져 작은 물방울로 바뀌는 현상을 응결이라고 합니다."},
+      {q:"구름을 이루는 것은 무엇인가요?",choices:["큰 바위 조각","연기만 모인 것","작은 물방울이나 얼음 알갱이","햇빛 조각"],answer:2,explain:"구름은 공기 중에 떠 있는 아주 작은 물방울이나 얼음 알갱이로 이루어져 있습니다."},
+      {q:"구름 속 물방울이 땅으로 떨어지는 까닭은 무엇인가요?",choices:["서로 합쳐져 커지고 무거워지기 때문에","햇빛을 모두 흡수하기 때문에","바람이 완전히 멈추기 때문에","구름의 색이 어두워지기 때문에"],answer:0,explain:"물방울이 서로 합쳐져 커지고 무거워지면 공기 중에 떠 있기 어려워져 떨어집니다."},
+      {q:"글의 중심 내용으로 가장 알맞은 것은 무엇인가요?",choices:["구름의 색깔이 바뀌는 이유","물의 순환과 비가 만들어지는 과정","바람의 세기를 재는 방법","눈이 쌓이는 장소의 특징"],answer:1,explain:"글은 물이 수증기와 구름, 비가 되어 순환하는 과정을 설명합니다."},
+      {q:"글의 내용으로 보아 비가 중요한 까닭은 무엇인가요?",choices:["건물을 높게 만들기 때문에","모든 바람을 멈추기 때문에","생물에게 필요한 물을 공급하기 때문에","바닷물을 없애기 때문에"],answer:2,explain:"비는 땅과 강, 식물에 물을 공급해 생물이 살아가는 데 도움을 줍니다."}
+    ]
+  },
+  {
+    id: "society", category: "사회", title: "우리 동네 도서관의 역할",
+    paragraphs: [
+      "도서관은 책을 빌려 읽는 곳으로 잘 알려져 있습니다. 하지만 오늘날의 도서관은 책을 보관하는 일만 하지 않습니다. 어린이와 어른이 함께 배우고, 필요한 정보를 찾고, 이웃과 만나는 지역 사회의 공간으로도 활용됩니다.",
+      "도서관에서는 책 읽기 모임이나 글쓰기 수업, 과학 체험 같은 프로그램을 열기도 합니다. 인터넷을 이용하기 어려운 사람에게 컴퓨터와 정보를 찾을 기회를 제공하는 곳도 있습니다. 조용히 공부할 자리나 여러 사람이 함께 이야기할 수 있는 공간을 마련해 주민들의 다양한 필요를 돕습니다.",
+      "모든 주민이 도서관을 편리하게 이용하려면 몇 가지를 함께 생각해야 합니다. 어린이와 어르신도 쉽게 오갈 수 있는 위치인지, 필요한 책과 자료가 골고루 있는지 살펴야 합니다. 주민들이 의견을 나누고 도서관 운영에 참여한다면 더 많은 사람이 만족하는 공간으로 발전할 수 있습니다."
+    ],
+    questions: [
+      {q:"오늘날 도서관의 역할로 알맞지 않은 것은 무엇인가요?",choices:["책을 빌려 준다.","배움 프로그램을 운영한다.","주민이 정보를 찾도록 돕는다.","주민의 모든 고민을 대신 해결한다."],answer:3,explain:"도서관은 다양한 정보와 배움의 기회를 제공하지만 주민의 모든 고민을 대신 해결하지는 않습니다."},
+      {q:"도서관에서 열 수 있는 프로그램으로 글에 나온 것은 무엇인가요?",choices:["자동차 운전 시험","글쓰기 수업","비행기 조종 훈련","건물 설계 대회"],answer:1,explain:"글에는 책 읽기 모임, 글쓰기 수업, 과학 체험 등이 예로 제시되어 있습니다."},
+      {q:"주민들이 도서관 운영에 의견을 내면 좋은 점은 무엇인가요?",choices:["도서관을 이용하는 사람이 줄어든다.","도서관이 주민의 필요에 더 잘 맞게 발전할 수 있다.","책을 모두 없앨 수 있다.","도서관이 다른 지역으로 옮겨 간다."],answer:1,explain:"주민의 의견을 반영하면 다양한 이용자의 필요를 더 잘 살필 수 있습니다."},
+      {q:"이 글의 중심 생각은 무엇인가요?",choices:["도서관은 책을 보관하는 창고일 뿐이다.","도서관은 지역 주민의 배움과 정보 이용을 돕는 공간이다.","도서관에서는 어린이만 활동할 수 있다.","도서관에는 프로그램이 필요하지 않다."],answer:1,explain:"글은 도서관이 책 대출뿐 아니라 배움과 정보, 만남의 공간 역할을 한다고 설명합니다."},
+      {q:"도서관을 더 편리하게 만들기 위해 살펴볼 점으로 알맞은 것은 무엇인가요?",choices:["이용하기 쉬운 위치와 자료가 마련되어 있는지","건물의 색깔만 화려한지","책을 빌리는 시간을 없앨 수 있는지","주민의 의견을 듣지 않는지"],answer:0,explain:"위치와 자료의 다양성은 여러 주민이 도서관을 편리하게 이용하는 데 중요한 요소입니다."}
+    ]
+  },
+  {
+    id: "history", category: "역사", title: "옛날 사람들은 시간을 어떻게 알았을까?",
+    paragraphs: [
+      "오늘날 사람들은 시계나 휴대전화로 시간을 쉽게 확인합니다. 하지만 시계가 널리 쓰이기 전에는 해와 달의 움직임, 자연의 변화를 살펴 시간을 짐작했습니다. 해가 뜨고 지는 모습은 하루의 흐름을 알려 주는 중요한 기준이었습니다.",
+      "사람들은 해시계를 만들어 그림자의 위치와 길이로 시간을 알아보았습니다. 해시계는 햇빛이 있어야 사용할 수 있다는 한계가 있었습니다. 그래서 밤이나 흐린 날에도 시간을 알 수 있도록 물시계와 같은 도구도 사용했습니다. 물시계는 물이 일정하게 흐르거나 차오르는 모습을 이용했습니다.",
+      "시간을 재는 도구는 사람들이 생활하고 약속을 정하는 방식을 바꾸었습니다. 관청에서는 일을 처리하는 시간을 정하고, 사람들은 모임이나 이동 시간을 맞출 수 있었습니다. 시대와 지역에 따라 사용한 시계는 달랐지만, 더 정확하게 시간을 알고 싶어 하는 필요가 새로운 도구의 발달로 이어졌습니다."
+    ],
+    questions: [
+      {q:"시계가 널리 쓰이기 전 사람들이 시간을 짐작하는 데 이용한 것은 무엇인가요?",choices:["해와 달의 움직임","텔레비전 방송","자동차의 속도","전깃불의 밝기"],answer:0,explain:"사람들은 해와 달의 움직임, 자연의 변화를 살펴 시간의 흐름을 짐작했습니다."},
+      {q:"해시계가 가진 한계는 무엇인가요?",choices:["물을 계속 넣어야 한다.","햇빛이 있어야 사용할 수 있다.","밤에 그림자가 너무 길어진다.","소리를 내지 못한다."],answer:1,explain:"해시계는 햇빛으로 생기는 그림자를 이용하므로 밤이나 흐린 날에는 사용하기 어렵습니다."},
+      {q:"물시계는 무엇을 이용해 시간을 알아보았나요?",choices:["바람의 방향","별의 색깔","물이 흐르거나 차오르는 모습","나무의 나이테"],answer:2,explain:"물시계는 물이 일정하게 흐르거나 차오르는 모습을 이용한 시간 측정 도구입니다."},
+      {q:"글의 중심 내용으로 가장 알맞은 것은 무엇인가요?",choices:["옛날의 시간 측정 도구와 그 발달","오늘날 휴대전화의 종류","계절마다 달라지는 별자리","농사를 짓는 여러 방법"],answer:0,explain:"글은 자연의 움직임을 살피던 때부터 해시계와 물시계를 사용하기까지의 흐름을 설명합니다."},
+      {q:"시간 측정 도구가 발달하면서 생긴 변화로 알맞은 것은 무엇인가요?",choices:["사람들이 약속을 정하기 어려워졌다.","사람들이 생활과 일의 시간을 맞추기 쉬워졌다.","하루의 길이가 짧아졌다.","해와 달이 움직이지 않게 되었다."],answer:1,explain:"시간을 더 잘 알게 되면서 사람들은 일과 모임, 이동 시간을 맞추기 쉬워졌습니다."}
+    ]
+  },
+  {
+    id: "technology", category: "기술", title: "재활용품은 어떻게 새 물건이 될까?",
+    paragraphs: [
+      "우리가 사용하고 버리는 물건 중에는 다시 자원으로 활용할 수 있는 것이 많습니다. 종이, 유리병, 금속 캔, 일부 플라스틱은 종류에 맞게 모아 처리하면 새로운 물건을 만드는 재료가 될 수 있습니다. 이렇게 자원을 다시 사용하는 과정을 재활용이라고 합니다.",
+      "재활용품은 먼저 종류별로 나누어 모읍니다. 그다음 이물질을 제거하고 재료의 특성에 맞게 잘게 부수거나 녹이는 등 여러 과정을 거칩니다. 예를 들어 폐지는 물에 풀어 섬유를 분리한 뒤 새로운 종이를 만드는 데 사용할 수 있습니다. 유리병은 색과 종류에 따라 분류한 다음 녹여 새 유리 제품으로 만들기도 합니다.",
+      "재활용은 새로운 자원을 얻기 위해 필요한 에너지와 쓰레기의 양을 줄이는 데 도움을 줄 수 있습니다. 하지만 모든 물건을 무조건 재활용할 수 있는 것은 아닙니다. 음식물이 묻거나 여러 재료가 섞인 물건은 처리하기 어려울 수 있습니다. 물건을 올바르게 분리배출하고, 처음부터 불필요한 쓰레기를 줄이는 습관도 중요합니다."
+    ],
+    questions: [
+      {q:"재활용의 뜻으로 가장 알맞은 것은 무엇인가요?",choices:["사용한 물건을 모두 땅에 묻는 것","자원을 다시 활용해 새 물건을 만드는 것","새 물건만 계속 사는 것","쓰레기를 종류와 관계없이 섞는 것"],answer:1,explain:"재활용은 사용한 자원을 다시 활용해 새로운 물건이나 재료로 만드는 과정입니다."},
+      {q:"재활용품을 처리하기 전에 먼저 하는 일은 무엇인가요?",choices:["종류별로 나누어 모으기","모두 물에 녹이기","다시 상점에 진열하기","땅속에 묻기"],answer:0,explain:"재활용품은 재료에 맞는 처리를 위해 먼저 종류별로 분류합니다."},
+      {q:"글에서 폐지를 재활용하는 방법으로 설명한 것은 무엇인가요?",choices:["불에 태워 금속으로 만든다.","물에 풀어 섬유를 분리해 새 종이를 만든다.","흙과 섞어 유리병을 만든다.","얼려서 플라스틱으로 바꾼다."],answer:1,explain:"폐지는 물에 풀어 종이 섬유를 분리한 뒤 새로운 종이를 만드는 데 사용할 수 있습니다."},
+      {q:"재활용을 어렵게 만들 수 있는 경우는 무엇인가요?",choices:["재료별로 잘 분류한 경우","깨끗하게 비운 유리병","음식물이 묻거나 여러 재료가 섞인 물건","종류에 맞게 모은 금속 캔"],answer:2,explain:"음식물 등 이물질이 묻거나 여러 재료가 섞이면 분리와 처리 과정이 어려워질 수 있습니다."},
+      {q:"글쓴이가 마지막 문단에서 강조한 태도는 무엇인가요?",choices:["모든 쓰레기를 한곳에 버리기","재활용만 하면 쓰레기를 줄일 필요가 없다고 생각하기","올바르게 분리배출하고 쓰레기 자체도 줄이기","재활용품을 사용하지 않기"],answer:2,explain:"재활용과 함께 올바른 분리배출, 불필요한 쓰레기를 줄이는 습관이 중요하다고 강조합니다."}
+    ]
+  }
 ];
 
 function KoreanLearningRoom() {
+  const [lessonId, setLessonId] = useState("environment");
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
   const [answers, setAnswers] = useState<(number | null)[]>([]);
   const [finished, setFinished] = useState(false);
   const [recorded, setRecorded] = useState(false);
-  const current = koreanQuestions[index];
-  const score = answers.reduce<number>((total: number, value: number | null, i: number) => total + (value !== null && value === koreanQuestions[i].answer ? 1 : 0), 0);
+  const lesson = koreanLessons.find((item) => item.id === lessonId) ?? koreanLessons[0];
+  const current = lesson.questions[index];
+  const score = answers.reduce<number>((total, value, i) => total + (value !== null && value === lesson.questions[i].answer ? 1 : 0), 0);
 
+  function chooseLesson(id: string) {
+    setLessonId(id); setIndex(0); setSelected(null); setChecked(false); setAnswers([]); setFinished(false); setRecorded(false);
+  }
   function submitAnswer() {
     if (selected === null) return;
     setAnswers((prev) => { const next = [...prev]; next[index] = selected; return next; });
     setChecked(true);
   }
   function nextQuestion() {
-    if (index === koreanQuestions.length - 1) {
+    if (index === lesson.questions.length - 1) {
       setFinished(true);
       if (!recorded) {
         const total = Number(localStorage.getItem("baeeumon-completed") || "0") + 1;
@@ -60,9 +138,7 @@ function KoreanLearningRoom() {
       }
       return;
     }
-    setIndex((prev) => prev + 1);
-    setSelected(null);
-    setChecked(false);
+    setIndex((prev) => prev + 1); setSelected(null); setChecked(false);
   }
   function retry() {
     setIndex(0); setSelected(null); setChecked(false); setAnswers([]); setFinished(false); setRecorded(false);
@@ -71,27 +147,29 @@ function KoreanLearningRoom() {
   return (
     <div className="korean-room">
       <div className="room-heading">
-        <div><span className="eyebrow">KOREAN READING</span><h2>국어 학습실</h2><p>글을 읽고 생각하며, 나만의 독해력을 키워 봐요.</p></div>
+        <div><span className="eyebrow">KOREAN READING</span><h2>국어 학습실</h2><p>관심 있는 주제를 골라 읽고 생각하며 독해력을 키워 봐요.</p></div>
         <span className="room-level">초등 6학년 · 기본</span>
       </div>
-      <section className="reading-card">
-        <div className="reading-title"><span className="reading-icon">▤</span><div><span className="eyebrow">오늘의 비문학 읽기</span><h3>도시의 나무는 왜 필요할까?</h3></div></div>
-        <div className="passage">
-          <p>도시에는 높은 건물과 넓은 도로가 많습니다. 편리한 생활을 할 수 있지만, 여름에는 아스팔트와 건물이 햇빛을 받아 주변이 무척 더워지기도 합니다. 이때 가로수와 공원의 나무는 도시를 쾌적하게 만드는 중요한 역할을 합니다.</p>
-          <p>나무는 넓은 잎으로 햇빛을 가려 그늘을 만들어 줍니다. 또 잎에서는 물이 수증기로 바뀌어 공기 중으로 나가는데, 이 과정은 주변의 열을 낮추는 데 도움을 줍니다. 나무는 먼지를 붙잡고 공기를 깨끗하게 하는 데에도 보탬이 됩니다. 새와 곤충에게는 먹이와 쉴 곳을 제공하는 보금자리가 되기도 합니다.</p>
-          <p>하지만 도로를 넓히거나 건물을 짓는 과정에서 도시의 나무가 줄어들 수 있습니다. 나무가 사라지면 그늘이 줄고, 동물이 살아갈 공간도 좁아질 수 있습니다. 나무를 심는 것뿐 아니라 잘 자라도록 돌보는 일도 중요합니다. 우리 주변의 나무를 아끼고 가꾸는 작은 실천이 더 살기 좋은 도시를 만드는 데 도움이 됩니다.</p>
+      <section className="topic-panel">
+        <div className="topic-heading"><div><span className="eyebrow">CHOOSE A TOPIC</span><h3>어떤 글을 읽어 볼까요?</h3></div><span>{koreanLessons.length}개 지문</span></div>
+        <div className="topic-list">
+          {koreanLessons.map((item) => <button key={item.id} className={"topic-button" + (lessonId === item.id ? " active" : "")} onClick={() => chooseLesson(item.id)}><span>{item.category}</span><strong>{item.title}</strong>{lessonId === item.id ? <b>선택됨</b> : null}</button>)}
         </div>
       </section>
+      <section className="reading-card">
+        <div className="reading-title"><span className="reading-icon">▤</span><div><span className="eyebrow">오늘의 비문학 읽기 · {lesson.category}</span><h3>{lesson.title}</h3></div></div>
+        <div className="passage">{lesson.paragraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}</div>
+      </section>
       <section className="quiz-card">
-        <div className="quiz-top"><div><span className="eyebrow">COMPREHENSION QUIZ</span><h3>읽은 내용을 확인해 봐요</h3></div><span className="quiz-count">{finished ? "학습 완료" : (index + 1) + " / " + koreanQuestions.length + " 문제"}</span></div>
-        <div className="progress-track"><div className="progress-fill" style={{ width: (finished ? 100 : ((index + 1) / koreanQuestions.length) * 100) + "%" }} /></div>
+        <div className="quiz-top"><div><span className="eyebrow">COMPREHENSION QUIZ</span><h3>읽은 내용을 확인해 봐요</h3></div><span className="quiz-count">{finished ? "학습 완료" : (index + 1) + " / " + lesson.questions.length + " 문제"}</span></div>
+        <div className="progress-track"><div className="progress-fill" style={{ width: (finished ? 100 : ((index + 1) / lesson.questions.length) * 100) + "%" }} /></div>
         {finished ? (
-          <div className="result-panel"><div className="result-mark">✓</div><h3>국어 학습을 마쳤어요!</h3><p>5문제 중 <strong>{score}문제</strong>를 맞혔어요.</p><div className="result-score">{Math.round(score / koreanQuestions.length * 100)}<small>점</small></div><p className="result-tip">{score === 5 ? "모든 문제를 맞혔어요. 글의 내용을 꼼꼼하게 이해했네요!" : "틀린 문제의 해설을 다시 읽고 한 번 더 도전해 보세요."}</p><button className="primary" onClick={retry}>다시 풀기</button></div>
+          <div className="result-panel"><div className="result-mark">✓</div><h3>국어 학습을 마쳤어요!</h3><p>5문제 중 <strong>{score}문제</strong>를 맞혔어요.</p><div className="result-score">{Math.round(score / lesson.questions.length * 100)}<small>점</small></div><p className="result-tip">{score === 5 ? "모든 문제를 맞혔어요. 글의 내용을 꼼꼼하게 이해했네요!" : "틀린 문제의 해설을 다시 읽고 한 번 더 도전해 보세요."}</p><button className="primary" onClick={retry}>다시 풀기</button></div>
         ) : (
           <>
             <div className="question-label">문제 {index + 1}</div><h4 className="korean-question">{current.q}</h4>
             <div className="korean-choices">{current.choices.map((choice, i) => <button key={choice} disabled={checked} className={"korean-choice" + (selected === i ? " selected" : "") + (checked && i === current.answer ? " correct" : "") + (checked && selected === i && selected !== current.answer ? " incorrect" : "")} onClick={() => setSelected(i)}><span>{i + 1}</span>{choice}{checked && i === current.answer ? <b>정답</b> : null}</button>)}</div>
-            {checked ? <div className={"answer-explanation " + (selected === current.answer ? "right" : "wrong")}><strong>{selected === current.answer ? "정답이에요!" : "아쉽지만 다시 배워 봐요."}</strong><p>{current.explain}</p><button className="primary" onClick={nextQuestion}>{index === koreanQuestions.length - 1 ? "결과 확인하기" : "다음 문제"} <span>→</span></button></div> : <button className="primary korean-submit" disabled={selected === null} onClick={submitAnswer}>정답 확인하기</button>}
+            {checked ? <div className={"answer-explanation " + (selected === current.answer ? "right" : "wrong")}><strong>{selected === current.answer ? "정답이에요!" : "아쉽지만 다시 배워 봐요."}</strong><p>{current.explain}</p><button className="primary" onClick={nextQuestion}>{index === lesson.questions.length - 1 ? "결과 확인하기" : "다음 문제"} <span>→</span></button></div> : <button className="primary korean-submit" disabled={selected === null} onClick={submitAnswer}>정답 확인하기</button>}
           </>
         )}
       </section>
