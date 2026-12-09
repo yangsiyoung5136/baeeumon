@@ -55,6 +55,7 @@ function KoreanLearningRoom() {
       if (!recorded) {
         const total = Number(localStorage.getItem("baeeumon-completed") || "0") + 1;
         localStorage.setItem("baeeumon-completed", String(total));
+        window.dispatchEvent(new Event("baeeumon-completed"));
         setRecorded(true);
       }
       return;
@@ -107,7 +108,10 @@ export default function Home() {
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
-    setCompleted(Number(localStorage.getItem("baeeumon-completed") || "0"));
+    const syncCompleted = () => setCompleted(Number(localStorage.getItem("baeeumon-completed") || "0"));
+    syncCompleted();
+    window.addEventListener("baeeumon-completed", syncCompleted);
+    return () => window.removeEventListener("baeeumon-completed", syncCompleted);
   }, []);
 
   const visibleLessons = active === "전체" ? lessons : lessons.filter((item) => item.subject === active);
