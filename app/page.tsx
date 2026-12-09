@@ -143,37 +143,47 @@ function KoreanLearningRoom() {
 }
 
 
-type EnglishItem={word:string;meaning:string;pronunciation:string;example:string;translation:string;part:string};
-const englishWords:EnglishItem[]=[
-{word:"protect",meaning:"보호하다",pronunciation:"프러텍트",example:"We should protect the environment.",translation:"우리는 환경을 보호해야 한다.",part:"동사"},
-{word:"discover",meaning:"발견하다",pronunciation:"디스커버",example:"She discovered a new way to solve the problem.",translation:"그녀는 문제를 해결할 새로운 방법을 발견했다.",part:"동사"},
-{word:"instead",meaning:"대신에",pronunciation:"인스테드",example:"You can walk instead of taking a bus.",translation:"버스를 타는 대신 걸을 수 있다.",part:"부사"},
-{word:"important",meaning:"중요한",pronunciation:"임포턴트",example:"Water is important for all living things.",translation:"물은 모든 생명체에게 중요하다.",part:"형용사"},
-{word:"prepare",meaning:"준비하다",pronunciation:"프리페어",example:"I prepare my bag every night.",translation:"나는 매일 밤 가방을 준비한다.",part:"동사"},
-{word:"different",meaning:"다른, 차이가 있는",pronunciation:"디퍼런트",example:"People have different ideas.",translation:"사람들은 서로 다른 생각을 가지고 있다.",part:"형용사"},
-{word:"increase",meaning:"증가하다, 늘리다",pronunciation:"인크리스",example:"Exercise can increase your energy.",translation:"운동은 에너지를 높일 수 있다.",part:"동사"},
-{word:"carefully",meaning:"주의 깊게",pronunciation:"케어풀리",example:"Read the question carefully.",translation:"문제를 주의 깊게 읽어라.",part:"부사"},
-{word:"reason",meaning:"이유, 까닭",pronunciation:"리즌",example:"Tell me the reason for your choice.",translation:"네가 선택한 이유를 말해 줘.",part:"명사"},
-{word:"environment",meaning:"환경",pronunciation:"인바이런먼트",example:"We must keep our environment clean.",translation:"우리는 환경을 깨끗하게 유지해야 한다.",part:"명사"},
-{word:"although",meaning:"비록 ~일지라도",pronunciation:"올도",example:"Although it was cold, we went outside.",translation:"추웠지만 우리는 밖으로 나갔다.",part:"접속사"},
-{word:"solve",meaning:"해결하다, 풀다",pronunciation:"솔브",example:"Let's solve this question together.",translation:"이 문제를 함께 풀어 보자.",part:"동사"}
-];
+type EnglishItem={word:string;meaning:string;pronunciation:string;example?:string;translation?:string;part:string;topic:string;level:number};
+const rawWords=[
+["protect","보호하다","동사","환경",1],["discover","발견하다","동사","탐구",2],["instead","대신에","부사","기본",2],["important","중요한","형용사","기본",1],["prepare","준비하다","동사","생활",1],["different","다른","형용사","기본",1],["increase","증가하다","동사","과학",2],["carefully","주의 깊게","부사","학습",2],["reason","이유","명사","학습",1],["environment","환경","명사","환경",2],["although","비록 ~일지라도","접속사","문법",3],["solve","해결하다","동사","학습",1],
+["achieve","성취하다","동사","학습",2],["active","활동적인","형용사","생활",1],["advice","조언","명사","생활",2],["afraid","두려워하는","형용사","감정",1],["agree","동의하다","동사","소통",1],["allow","허락하다","동사","소통",2],["almost","거의","부사","기본",1],["ancient","고대의","형용사","역사",2],["appear","나타나다","동사","기본",1],["area","지역","명사","사회",1],["arrive","도착하다","동사","여행",1],["attention","주의","명사","학습",2],["available","이용할 수 있는","형용사","생활",3],["avoid","피하다","동사","생활",2],
+["balance","균형","명사","과학",2],["behavior","행동","명사","사회",2],["believe","믿다","동사","감정",1],["benefit","이익, 혜택","명사","사회",2],["borrow","빌리다","동사","생활",1],["bright","밝은","형용사","자연",1],["build","짓다, 만들다","동사","기술",1],["care","돌보다, 관심","동사","생활",1],["cause","원인","명사","학습",2],["celebrate","축하하다","동사","문화",1],["century","세기","명사","역사",2],["certain","확실한","형용사","기본",2],["chance","기회","명사","생활",1],["choice","선택","명사","생활",1],["collect","모으다","동사","환경",1],
+["compare","비교하다","동사","학습",2],["complete","완료하다","동사","학습",1],["continue","계속하다","동사","학습",1],["create","창조하다","동사","기술",2],["culture","문화","명사","사회",1],["curious","호기심이 많은","형용사","감정",2],["decide","결정하다","동사","생활",1],["describe","묘사하다","동사","학습",2],["develop","발달하다, 개발하다","동사","과학",2],["difference","차이","명사","학습",2],["difficult","어려운","형용사","기본",1],["direction","방향","명사","여행",1],["during","~동안","전치사","문법",2],["early","일찍, 이른","부사","기본",1],
+["earth","지구","명사","과학",1],["education","교육","명사","사회",2],["effect","영향, 효과","명사","과학",2],["effort","노력","명사","학습",1],["energy","에너지","명사","과학",2],["enough","충분한","형용사","기본",1],["especially","특히","부사","기본",2],["experience","경험","명사","생활",2],["explain","설명하다","동사","학습",1],["express","표현하다","동사","소통",2],
+["fact","사실","명사","학습",1],["fair","공정한","형용사","사회",2],["famous","유명한","형용사","문화",1],["future","미래","명사","시간",1],["gather","모으다","동사","생활",2],["general","일반적인","형용사","기본",2],["goal","목표","명사","학습",1],["grow","자라다","동사","자연",1],["healthy","건강한","형용사","생활",1],["however","그러나","부사","문법",2],
+["imagine","상상하다","동사","감정",1],["improve","향상시키다","동사","학습",1],["include","포함하다","동사","학습",2],["information","정보","명사","학습",1],["invent","발명하다","동사","기술",2],["journey","여행","명사","여행",1],["knowledge","지식","명사","학습",2],["language","언어","명사","소통",1],["local","지역의","형용사","사회",1],["manage","관리하다","동사","생활",2],
+["measure","측정하다","동사","과학",2],["memory","기억","명사","학습",1],["natural","자연의","형용사","자연",1],["notice","알아차리다","동사","학습",2],["opinion","의견","명사","소통",2],["organize","정리하다","동사","학습",2],["patient","참을성 있는","형용사","감정",2],["perhaps","아마","부사","기본",2],["popular","인기 있는","형용사","문화",1],["possible","가능한","형용사","기본",1],
+["practice","연습하다, 연습","동사","학습",1],["produce","생산하다","동사","기술",2],["progress","진전, 발전","명사","학습",2],["protective","보호하는","형용사","환경",3],["provide","제공하다","동사","사회",2],["recycle","재활용하다","동사","환경",1],["reduce","줄이다","동사","환경",2],["remember","기억하다","동사","학습",1],["respect","존중하다","동사","소통",2],["responsible","책임이 있는","형용사","사회",3],
+["safe","안전한","형용사","생활",1],["share","나누다, 공유하다","동사","소통",1],["similar","비슷한","형용사","학습",2],["solution","해결책","명사","학습",2],["special","특별한","형용사","기본",1],["suggest","제안하다","동사","소통",2],["support","돕다, 지지하다","동사","소통",2],["temperature","온도","명사","과학",2],["tradition","전통","명사","문화",2],["understand","이해하다","동사","학습",1],
+["useful","유용한","형용사","생활",1],["usually","보통","부사","기본",1],["various","다양한","형용사","기본",2],["weather","날씨","명사","자연",1],["wonder","궁금해하다","동사","감정",1],["wonderful","멋진","형용사","감정",1],["wonderfully","멋지게","부사","기본",2],["wondering","궁금해하는","형용사","감정",2],["volunteer","자원봉사자","명사","사회",2],["wildlife","야생 생물","명사","환경",2]
+] as const;
+const englishWords:EnglishItem[]=rawWords.map(([word,meaning,part,topic,level])=>({word,meaning,pronunciation:"",part,topic,level}));
 type EnglishQuestion={id:string;unit:string;kind:string;prompt:string;choices:string[];answer:number;explain:string};
-const englishQuestions:EnglishQuestion[]=[
-{ id:"e1",unit:"단어",kind:"영어 → 한국어",prompt:"'protect'의 뜻은?",choices:["보호하다","발견하다","준비하다","증가하다"],answer:0,explain:"protect는 '보호하다'라는 뜻이에요."},
-{ id:"e2",unit:"단어",kind:"영어 → 한국어",prompt:"'instead'의 뜻은?",choices:["주의 깊게","대신에","환경","중요한"],answer:1,explain:"instead는 '대신에'라는 뜻이에요."},
-{ id:"e3",unit:"단어",kind:"영어 → 한국어",prompt:"'carefully'의 뜻은?",choices:["다른","이유","주의 깊게","해결하다"],answer:2,explain:"carefully는 '주의 깊게'라는 뜻이에요."},
-{ id:"e4",unit:"단어",kind:"영어 → 한국어",prompt:"'although'의 뜻은?",choices:["비록 ~일지라도","증가하다","발견하다","중요한"],answer:0,explain:"although는 양보를 나타내며 '~일지라도'라는 뜻이에요."},
-{ id:"k1",unit:"단어",kind:"한국어 → 영어",prompt:"'발견하다'에 해당하는 영어 단어는?",choices:["discover","protect","prepare","solve"],answer:0,explain:"discover는 '발견하다'라는 뜻이에요."},
-{ id:"k2",unit:"단어",kind:"한국어 → 영어",prompt:"'환경'에 해당하는 영어 단어는?",choices:["reason","environment","different","instead"],answer:1,explain:"environment는 '환경'이라는 뜻이에요."},
-{ id:"k3",unit:"단어",kind:"한국어 → 영어",prompt:"'해결하다'에 해당하는 영어 단어는?",choices:["increase","carefully","solve","important"],answer:2,explain:"solve는 '해결하다, 풀다'라는 뜻이에요."},
-{ id:"k4",unit:"단어",kind:"한국어 → 영어",prompt:"'준비하다'에 해당하는 영어 단어는?",choices:["prepare","discover","although","reason"],answer:0,explain:"prepare는 '준비하다'라는 뜻이에요."},
-{ id:"s1",unit:"문장",kind:"문장 구조",prompt:"'The little bird sings every morning.'에서 주어(S)는?",choices:["The little bird","sings","every morning","little"],answer:0,explain:"주어는 동작이나 상태의 주체예요. 여기서는 The little bird입니다."},
-{ id:"s2",unit:"문장",kind:"문장 구조",prompt:"'My brother plays soccer after school.'에서 동사(V)는?",choices:["My brother","plays","soccer","after school"],answer:1,explain:"plays가 주어의 동작을 나타내는 동사입니다."},
-{ id:"s3",unit:"문장",kind:"문장 해석",prompt:"'Although it was raining, we enjoyed the game.'의 해석은?",choices:["비가 왔지만 우리는 경기를 즐겼다.","비가 오기 전에 경기를 끝냈다.","우리는 경기를 싫어했다.","비가 오면 경기를 즐길 수 없다."],answer:0,explain:"Although는 '~이지만'이라는 양보의 의미를 나타내요."},
-{ id:"s4",unit:"문장",kind:"문장 해석",prompt:"'The library offers a quiet place to study.'의 해석은?",choices:["도서관은 공부할 조용한 장소를 제공한다.","도서관은 조용한 장소를 찾는다.","도서관에서 공부할 장소를 빌렸다.","도서관은 공부하는 사람을 조용히 만든다."],answer:0,explain:"offers는 제공한다, a quiet place는 조용한 장소, to study는 공부할이라는 뜻이에요."},
-{ id:"s5",unit:"문장",kind:"문장 구조",prompt:"'Students read books in the classroom.'에서 장소를 나타내는 부분은?",choices:["Students","read books","in the classroom","books"],answer:2,explain:"in the classroom은 '교실에서'라는 장소를 나타내요."}
+const sentenceBank=[
+{sentence:"The little bird sings every morning.",translation:"작은 새는 매일 아침 노래한다.",kind:"문장 구조",question:"이 문장에서 주어는 무엇인가요?",choices:["The little bird","sings","every morning","bird sings"],answer:0,explain:"The little bird가 노래하는 주체이므로 주어입니다."},
+{sentence:"My brother plays soccer after school.",translation:"내 남동생은 방과 후에 축구를 한다.",kind:"문장 구조",question:"이 문장에서 동사는 무엇인가요?",choices:["My brother","plays","soccer","after school"],answer:1,explain:"plays는 주어가 하는 동작을 나타내는 동사입니다."},
+{sentence:"Although it was raining, we enjoyed the game.",translation:"비가 오고 있었지만 우리는 경기를 즐겼다.",kind:"문장 해석",question:"문장의 알맞은 해석은?",choices:["비가 오고 있었지만 우리는 경기를 즐겼다.","비가 오기 전에 경기를 끝냈다.","우리는 경기를 싫어했다.","비가 오면 경기를 즐길 수 없다."],answer:0,explain:"Although는 여기서 '~이지만'이라는 양보의 의미를 나타냅니다."},
+{sentence:"The library offers a quiet place to study.",translation:"도서관은 공부할 조용한 장소를 제공한다.",kind:"문장 해석",question:"문장의 알맞은 해석은?",choices:["도서관은 공부할 조용한 장소를 제공한다.","도서관은 조용한 장소를 찾는다.","도서관에서 공부할 장소를 빌렸다.","도서관은 사람들을 조용하게 만든다."],answer:0,explain:"offers는 제공한다, a quiet place는 조용한 장소, to study는 공부할이라는 뜻입니다."},
+{sentence:"Students read books in the classroom.",translation:"학생들은 교실에서 책을 읽는다.",kind:"문장 구조",question:"장소를 나타내는 부분은?",choices:["Students","read books","in the classroom","books"],answer:2,explain:"in the classroom은 '교실에서'라는 장소를 나타냅니다."},
+{sentence:"Plants need sunlight and water to grow.",translation:"식물은 자라기 위해 햇빛과 물이 필요하다.",kind:"문장 해석",question:"문장의 중심 내용은?",choices:["식물이 자라려면 햇빛과 물이 필요하다.","식물은 밤에만 자란다.","물은 식물에 필요하지 않다.","햇빛은 식물의 성장을 막는다."],answer:0,explain:"need는 필요로 하다, to grow는 자라기 위해라는 뜻입니다."},
+{sentence:"We should turn off the lights when we leave a room.",translation:"방을 나갈 때 우리는 불을 꺼야 한다.",kind:"문장 해석",question:"when we leave a room은 무엇을 나타내나요?",choices:["시간","장소","이유","비교"],answer:0,explain:"when은 '~할 때'라는 뜻으로 시간 정보를 나타냅니다."},
+{sentence:"The boy who lives next door is my friend.",translation:"옆집에 사는 소년은 내 친구이다.",kind:"문장 구조",question:"주어에 해당하는 부분은?",choices:["The boy who lives next door","is","my friend","next door"],answer:0,explain:"The boy who lives next door 전체가 문장의 주어입니다."},
+{sentence:"If you practice every day, you will improve.",translation:"매일 연습하면 너는 실력이 향상될 것이다.",kind:"문장 해석",question:"문장에서 조건을 나타내는 말은?",choices:["If","every day","will","improve"],answer:0,explain:"If는 '~한다면'이라는 조건을 나타냅니다."},
+{sentence:"Many people use bicycles because they are convenient.",translation:"많은 사람들은 자전거가 편리하기 때문에 자전거를 이용한다.",kind:"문장 해석",question:"because가 나타내는 의미는?",choices:["이유","대조","시간","목적"],answer:0,explain:"because는 이유를 나타내며 '~때문에'라는 뜻입니다."},
+{sentence:"The museum was built more than one hundred years ago.",translation:"그 박물관은 100년도 더 전에 지어졌다.",kind:"문장 해석",question:"문장의 동사 부분은?",choices:["The museum","was built","more than","one hundred years ago"],answer:1,explain:"was built는 '지어졌다'라는 수동태 동사 표현입니다."},
+{sentence:"Although the task was difficult, Mina finished it.",translation:"그 과제가 어려웠지만 미나는 그것을 끝냈다.",kind:"문장 해석",question:"although가 문장에서 연결하는 내용의 관계는?",choices:["양보·대조","원인·결과","시간의 순서","목적"],answer:0,explain:"어려웠지만 끝냈다는 양보의 관계를 나타냅니다."},
+{sentence:"Our team worked together to solve the problem.",translation:"우리 팀은 문제를 해결하기 위해 함께 노력했다.",kind:"문장 구조",question:"to solve the problem이 나타내는 의미는?",choices:["목적","장소","시간","비교"],answer:0,explain:"to부정사가 '~하기 위해'라는 목적의 의미로 쓰였습니다."},
+{sentence:"There are many stars in the night sky.",translation:"밤하늘에는 많은 별이 있다.",kind:"문장 해석",question:"문장의 알맞은 해석은?",choices:["밤하늘에는 많은 별이 있다.","별은 낮에만 보인다.","하늘에는 별이 없다.","밤하늘은 별보다 크다."],answer:0,explain:"There are는 '~들이 있다'라는 존재를 나타내는 표현입니다."},
+{sentence:"Reading books helps us learn new things.",translation:"책을 읽는 것은 우리가 새로운 것을 배우는 데 도움이 된다.",kind:"문장 구조",question:"문장의 주어 역할을 하는 부분은?",choices:["Reading books","helps","us","new things"],answer:0,explain:"동명사 Reading books가 문장의 주어 역할을 합니다."},
+{sentence:"The river becomes wider as it flows toward the sea.",translation:"그 강은 바다를 향해 흐르면서 더 넓어진다.",kind:"문장 해석",question:"as가 이 문장에서 나타내는 의미는?",choices:["~하면서","~에도 불구하고","~하기 위해","~대신에"],answer:0,explain:"as는 여기서 두 일이 함께 진행됨을 나타내며 '~하면서'로 해석할 수 있습니다."},
+{sentence:"Please speak slowly so that everyone can understand.",translation:"모두가 이해할 수 있도록 천천히 말해 주세요.",kind:"문장 해석",question:"so that이 나타내는 의미는?",choices:["목적","대조","원인","시간"],answer:0,explain:"so that은 목적을 나타내며 '~할 수 있도록'이라는 뜻입니다."},
+{sentence:"The students are excited about the science project.",translation:"학생들은 과학 프로젝트에 대해 신이 나 있다.",kind:"문장 구조",question:"주어는 무엇인가요?",choices:["The students","are","excited","the science project"],answer:0,explain:"The students가 상태의 주체이므로 주어입니다."},
+{sentence:"My grandmother grows vegetables in her garden.",translation:"우리 할머니는 정원에서 채소를 기르신다.",kind:"문장 구조",question:"목적어는 무엇인가요?",choices:["My grandmother","grows","vegetables","in her garden"],answer:2,explain:"vegetables는 동사 grows의 대상이므로 목적어입니다."},
+{sentence:"After the rain stopped, the children went outside.",translation:"비가 그친 후 아이들은 밖으로 나갔다.",kind:"문장 해석",question:"After가 나타내는 의미는?",choices:["~한 후에","~하기 전에","~때문에","~에도 불구하고"],answer:0,explain:"After는 시간의 순서를 나타내며 '~한 후에'라는 뜻입니다."}
 ];
+function shuffle<T,>(items:T[]):T[]{const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function makeWordQuestions(kind:string,count:number):EnglishQuestion[]{return shuffle(englishWords).slice(0,count).map((w,i)=>{const distractors=shuffle(englishWords.filter(x=>x.word!==w.word&&x.topic!==w.topic)).slice(0,3);const opts=shuffle([{text:kind==="영어 → 한국어"?w.meaning:w.word,correct:true},...distractors.map(x=>({text:kind==="영어 → 한국어"?x.meaning:x.word,correct:false}))]);return{id:"word-"+w.word+"-"+i,unit:"단어",kind:kind,prompt:kind==="영어 → 한국어"?"'"+w.word+"'의 뜻으로 알맞은 것은?":"'"+w.meaning+"'에 해당하는 영어 단어는?",choices:opts.map(x=>x.text),answer:opts.findIndex(x=>x.correct),explain:w.word+"는 '"+w.meaning+"'라는 뜻입니다. ("+w.topic+" 주제 · "+(w.level===1?"기초":w.level===2?"보통":"도전")+")"};});}
+function makeSentenceQuestions(count:number):EnglishQuestion[]{return shuffle(sentenceBank).slice(0,count).map((s,i)=>({id:"sentence-"+i+"-"+s.sentence,unit:"문장",kind:s.kind,prompt:"'"+s.sentence+"'\n"+s.question,choices:s.choices,answer:s.answer,explain:s.explain+"\n해석: "+s.translation}));}
 type EnglishAttempt={id:string;date:string;unit:string;mode:string;score:number;total:number;wrong:string[]};
 const ENGLISH_HISTORY_KEY="baeeumon-english-history-v1";
 function EnglishLearningRoom(){
