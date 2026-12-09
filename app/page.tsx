@@ -142,6 +142,64 @@ function KoreanLearningRoom() {
  </div>;
 }
 
+
+type EnglishItem={word:string;meaning:string;pronunciation:string;example:string;translation:string;part:string};
+const englishWords:EnglishItem[]=[
+{word:"protect",meaning:"보호하다",pronunciation:"프러텍트",example:"We should protect the environment.",translation:"우리는 환경을 보호해야 한다.",part:"동사"},
+{word:"discover",meaning:"발견하다",pronunciation:"디스커버",example:"She discovered a new way to solve the problem.",translation:"그녀는 문제를 해결할 새로운 방법을 발견했다.",part:"동사"},
+{word:"instead",meaning:"대신에",pronunciation:"인스테드",example:"You can walk instead of taking a bus.",translation:"버스를 타는 대신 걸을 수 있다.",part:"부사"},
+{word:"important",meaning:"중요한",pronunciation:"임포턴트",example:"Water is important for all living things.",translation:"물은 모든 생명체에게 중요하다.",part:"형용사"},
+{word:"prepare",meaning:"준비하다",pronunciation:"프리페어",example:"I prepare my bag every night.",translation:"나는 매일 밤 가방을 준비한다.",part:"동사"},
+{word:"different",meaning:"다른, 차이가 있는",pronunciation:"디퍼런트",example:"People have different ideas.",translation:"사람들은 서로 다른 생각을 가지고 있다.",part:"형용사"},
+{word:"increase",meaning:"증가하다, 늘리다",pronunciation:"인크리스",example:"Exercise can increase your energy.",translation:"운동은 에너지를 높일 수 있다.",part:"동사"},
+{word:"carefully",meaning:"주의 깊게",pronunciation:"케어풀리",example:"Read the question carefully.",translation:"문제를 주의 깊게 읽어라.",part:"부사"},
+{word:"reason",meaning:"이유, 까닭",pronunciation:"리즌",example:"Tell me the reason for your choice.",translation:"네가 선택한 이유를 말해 줘.",part:"명사"},
+{word:"environment",meaning:"환경",pronunciation:"인바이런먼트",example:"We must keep our environment clean.",translation:"우리는 환경을 깨끗하게 유지해야 한다.",part:"명사"},
+{word:"although",meaning:"비록 ~일지라도",pronunciation:"올도",example:"Although it was cold, we went outside.",translation:"추웠지만 우리는 밖으로 나갔다.",part:"접속사"},
+{word:"solve",meaning:"해결하다, 풀다",pronunciation:"솔브",example:"Let's solve this question together.",translation:"이 문제를 함께 풀어 보자.",part:"동사"}
+];
+type EnglishQuestion={id:string;unit:string;kind:string;prompt:string;choices:string[];answer:number;explain:string};
+const englishQuestions:EnglishQuestion[]=[
+{ id:"e1",unit:"단어",kind:"영어 → 한국어",prompt:"'protect'의 뜻은?",choices:["보호하다","발견하다","준비하다","증가하다"],answer:0,explain:"protect는 '보호하다'라는 뜻이에요."},
+{ id:"e2",unit:"단어",kind:"영어 → 한국어",prompt:"'instead'의 뜻은?",choices:["주의 깊게","대신에","환경","중요한"],answer:1,explain:"instead는 '대신에'라는 뜻이에요."},
+{ id:"e3",unit:"단어",kind:"영어 → 한국어",prompt:"'carefully'의 뜻은?",choices:["다른","이유","주의 깊게","해결하다"],answer:2,explain:"carefully는 '주의 깊게'라는 뜻이에요."},
+{ id:"e4",unit:"단어",kind:"영어 → 한국어",prompt:"'although'의 뜻은?",choices:["비록 ~일지라도","증가하다","발견하다","중요한"],answer:0,explain:"although는 양보를 나타내며 '~일지라도'라는 뜻이에요."},
+{ id:"k1",unit:"단어",kind:"한국어 → 영어",prompt:"'발견하다'에 해당하는 영어 단어는?",choices:["discover","protect","prepare","solve"],answer:0,explain:"discover는 '발견하다'라는 뜻이에요."},
+{ id:"k2",unit:"단어",kind:"한국어 → 영어",prompt:"'환경'에 해당하는 영어 단어는?",choices:["reason","environment","different","instead"],answer:1,explain:"environment는 '환경'이라는 뜻이에요."},
+{ id:"k3",unit:"단어",kind:"한국어 → 영어",prompt:"'해결하다'에 해당하는 영어 단어는?",choices:["increase","carefully","solve","important"],answer:2,explain:"solve는 '해결하다, 풀다'라는 뜻이에요."},
+{ id:"k4",unit:"단어",kind:"한국어 → 영어",prompt:"'준비하다'에 해당하는 영어 단어는?",choices:["prepare","discover","although","reason"],answer:0,explain:"prepare는 '준비하다'라는 뜻이에요."},
+{ id:"s1",unit:"문장",kind:"문장 구조",prompt:"'The little bird sings every morning.'에서 주어(S)는?",choices:["The little bird","sings","every morning","little"],answer:0,explain:"주어는 동작이나 상태의 주체예요. 여기서는 The little bird입니다."},
+{ id:"s2",unit:"문장",kind:"문장 구조",prompt:"'My brother plays soccer after school.'에서 동사(V)는?",choices:["My brother","plays","soccer","after school"],answer:1,explain:"plays가 주어의 동작을 나타내는 동사입니다."},
+{ id:"s3",unit:"문장",kind:"문장 해석",prompt:"'Although it was raining, we enjoyed the game.'의 해석은?",choices:["비가 왔지만 우리는 경기를 즐겼다.","비가 오기 전에 경기를 끝냈다.","우리는 경기를 싫어했다.","비가 오면 경기를 즐길 수 없다."],answer:0,explain:"Although는 '~이지만'이라는 양보의 의미를 나타내요."},
+{ id:"s4",unit:"문장",kind:"문장 해석",prompt:"'The library offers a quiet place to study.'의 해석은?",choices:["도서관은 공부할 조용한 장소를 제공한다.","도서관은 조용한 장소를 찾는다.","도서관에서 공부할 장소를 빌렸다.","도서관은 공부하는 사람을 조용히 만든다."],answer:0,explain:"offers는 제공한다, a quiet place는 조용한 장소, to study는 공부할이라는 뜻이에요."},
+{ id:"s5",unit:"문장",kind:"문장 구조",prompt:"'Students read books in the classroom.'에서 장소를 나타내는 부분은?",choices:["Students","read books","in the classroom","books"],answer:2,explain:"in the classroom은 '교실에서'라는 장소를 나타내요."}
+];
+type EnglishAttempt={id:string;date:string;unit:string;mode:string;score:number;total:number;wrong:string[]};
+const ENGLISH_HISTORY_KEY="baeeumon-english-history-v1";
+function EnglishLearningRoom(){
+const [tab,setTab]=useState("단어카드"),[cardIndex,setCardIndex]=useState(0),[showMeaning,setShowMeaning]=useState(false);
+const [quiz,setQuiz]=useState<EnglishQuestion[]>([]),[mode,setMode]=useState("영어 → 한국어"),[qi,setQi]=useState(0),[picked,setPicked]=useState<number|null>(null),[confirmed,setConfirmed]=useState(false),[finished,setFinished]=useState(false),[given,setGiven]=useState<number[]>([]);
+const [history,setHistory]=useState<EnglishAttempt[]>([]),[wrongIds,setWrongIds]=useState<string[]>([]),[seconds,setSeconds]=useState(300),[timerOn,setTimerOn]=useState(false);
+useEffect(()=>{try{const raw=localStorage.getItem(ENGLISH_HISTORY_KEY);if(raw)setHistory(JSON.parse(raw) as EnglishAttempt[]);}catch{setHistory([]);}},[]);
+useEffect(()=>{if(!timerOn||finished)return;const t=window.setInterval(()=>setSeconds(s=>{if(s<=1){window.clearInterval(t);setTimerOn(false);setFinished(true);return 0;}return s-1;}),1000);return()=>window.clearInterval(t);},[timerOn,finished]);
+const current=quiz[qi],right=given.reduce((n,v,i)=>n+(v===quiz[i]?.answer?1:0),0),totalRight=history.reduce((n,h)=>n+h.score,0),totalCount=history.reduce((n,h)=>n+h.total,0),latest=history[0];
+function speak(word:string){if("speechSynthesis" in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(word);u.lang="en-US";u.rate=.85;window.speechSynthesis.speak(u);}}
+function start(nextMode:string,onlyWrong=false){const src=englishQuestions.filter(q=>nextMode==="문장"?q.unit==="문장":q.kind===nextMode);const list=onlyWrong?src.filter(q=>wrongIds.includes(q.id)):src;setMode(nextMode);setQuiz(list);setQi(0);setPicked(null);setConfirmed(false);setFinished(false);setGiven([]);setSeconds(Math.max(180,list.length*35));setTimerOn(true);setTab(nextMode==="문장"?"문장 학습":nextMode==="영어 → 한국어"?"영어→한국어":"한국어→영어");}
+function save(final:number[]){const wrong=quiz.filter((q,i)=>final[i]!==q.answer).map(q=>q.id);setWrongIds(wrong);const entry:EnglishAttempt={id:Date.now().toString(),date:new Date().toLocaleString("ko-KR"),unit:mode==="문장"?"문장":"단어",mode,score:final.reduce((n,v,i)=>n+(v===quiz[i].answer?1:0),0),total:quiz.length,wrong};const next=[entry,...history].slice(0,100);setHistory(next);localStorage.setItem(ENGLISH_HISTORY_KEY,JSON.stringify(next));const n=Number(localStorage.getItem("baeeumon-completed")||"0")+1;localStorage.setItem("baeeumon-completed",String(n));window.dispatchEvent(new Event("baeeumon-completed"));}
+function submit(){if(picked===null)return;setGiven(p=>{const a=[...p];a[qi]=picked;return a;});setConfirmed(true);}
+function next(){const a=[...given];a[qi]=picked??-1;if(qi===quiz.length-1){setGiven(a);setTimerOn(false);setFinished(true);save(a);}else{setGiven(a);setQi(x=>x+1);setPicked(null);setConfirmed(false);}}
+const pct=totalCount?Math.round(totalRight/totalCount*100):0;
+return <div className="english-room">
+<div className="room-heading"><div><span className="eyebrow">ENGLISH LEARNING</span><h2>영어 학습실</h2><p>단어부터 문장까지, 듣고 읽고 직접 풀어 봐요.</p></div><span className="room-level">초등 6학년 · 기초~도전</span></div>
+<div className="english-overview"><div><small>누적 학습</small><strong>{history.length}회</strong></div><div><small>전체 정답률</small><strong>{pct}%</strong></div><div><small>학습 단어</small><strong>{englishWords.length}개</strong></div></div>
+<nav className="english-tabs">{["단어카드","영어→한국어","한국어→영어","문장 학습","학습 기록"].map(x=><button key={x} className={tab===x?"active":""} onClick={()=>{setTab(x);setTimerOn(false);setFinished(false);}}>{x}</button>)}</nav>
+{tab==="단어카드"?<section className="english-panel"><div className="english-panel-head"><div><span className="eyebrow">VOCABULARY FLASHCARDS</span><h3>오늘의 필수 단어</h3></div><span>{cardIndex+1} / {englishWords.length}</span></div><div className="word-card" onClick={()=>setShowMeaning(x=>!x)}><span className="word-part">{englishWords[cardIndex].part}</span><h3>{showMeaning?englishWords[cardIndex].meaning:englishWords[cardIndex].word}</h3><p>{showMeaning?englishWords[cardIndex].word:"카드를 눌러 뜻 확인하기"}</p><span className="word-hint">{showMeaning?"영어 단어와 뜻을 함께 확인해요":"뜻 보기"}</span></div><div className="word-actions"><button className="secondary-action" onClick={()=>speak(englishWords[cardIndex].word)}>🔊 발음 듣기</button><button className="secondary-action" onClick={()=>setShowMeaning(x=>!x)}>뜻 확인 / 가리기</button></div><div className="word-example"><strong>예문</strong><p>{englishWords[cardIndex].example}</p><small>{englishWords[cardIndex].translation}</small></div><div className="word-navigation"><button className="secondary-action" disabled={cardIndex===0} onClick={()=>{setCardIndex(x=>x-1);setShowMeaning(false);}}>이전 단어</button><button className="primary" onClick={()=>{setCardIndex(x=>(x+1)%englishWords.length);setShowMeaning(false);}}>다음 단어 →</button></div></section>:null}
+{["영어→한국어","한국어→영어","문장 학습"].includes(tab)?<section className="english-panel"><div className="english-panel-head"><div><span className="eyebrow">TIMED QUIZ</span><h3>{finished?"학습 결과":tab==="문장 학습"?"문장 구조와 해석":"단어 뜻 확인 시험"}</h3></div><span className="english-timer">⏱ {Math.floor(seconds/60)}:{String(seconds%60).padStart(2,"0")}</span></div>
+{quiz.length===0?<div className="english-start"><p>제한 시간 안에 문제를 풀고 정답과 해설을 확인해요.</p><button className="primary" onClick={()=>start(tab==="문장 학습"?"문장":tab==="영어→한국어"?"영어 → 한국어":"한국어 → 영어")}>시험 시작하기 →</button></div>:finished?<div className="result-panel"><div className="result-mark">✓</div><h3>영어 학습을 마쳤어요!</h3><div className="result-score">{right}<small> / {quiz.length} 정답</small></div><p>{Math.round(right/quiz.length*100)}% 정답률 · 결과가 저장됐어요.</p><div className="result-actions"><button className="primary" onClick={()=>start(mode)}>다시 풀기</button>{wrongIds.length>0?<button className="secondary-action" onClick={()=>start(mode,true)}>틀린 문제만 다시 풀기 ({wrongIds.length})</button>:null}</div></div>:current?<><div className="english-progress"><span>{qi+1} / {quiz.length} 문제</span><div><i style={{width:((qi+1)/quiz.length*100)+"%"}}/></div></div><span className="question-label">{current.unit} · {current.kind}</span><h4 className="english-question">{current.prompt}</h4><div className="korean-choices">{current.choices.map((x,i)=><button key={x} disabled={confirmed} className={"korean-choice"+(picked===i?" selected":"")+(confirmed&&i===current.answer?" correct":"")+(confirmed&&picked===i&&picked!==current.answer?" incorrect":"")} onClick={()=>setPicked(i)}><span>{i+1}</span>{x}{confirmed&&i===current.answer?<b>정답</b>:null}</button>)}</div>{confirmed?<div className={"answer-explanation "+(picked===current.answer?"right":"wrong")}><strong>{picked===current.answer?"정답이에요!":"해설을 확인해 봐요."}</strong><p>{current.explain}</p><button className="primary" onClick={next}>{qi===quiz.length-1?"결과 확인하기":"다음 문제"} →</button></div>:<button className="primary korean-submit" disabled={picked===null} onClick={submit}>정답 확인하기</button>}</>:null}</section>:null}
+{tab==="학습 기록"?<section className="english-panel"><div className="english-panel-head"><div><span className="eyebrow">MY ENGLISH PROGRESS</span><h3>영어 학습 분석</h3></div></div><div className="english-overview inner"><div><small>완료한 시험</small><strong>{history.length}회</strong></div><div><small>누적 정답률</small><strong>{pct}%</strong></div><div><small>최근 점수</small><strong>{latest?latest.score+"/"+latest.total:"-"}</strong></div></div><div className="record-card-head"><h3>최근 학습 결과</h3><span>최대 100회</span></div>{history.length?history.slice(0,20).map(h=><div className="attempt-row" key={h.id}><span>{h.date} · {h.mode}</span><strong>{h.score}/{h.total}점</strong><small>{Math.round(h.score/h.total*100)}%</small></div>):<p className="empty-record">시험을 완료하면 학습 기록이 여기에 쌓여요.</p>}</section>:null}
+<p className="record-note">발음은 기기와 브라우저의 음성 기능을 이용해 재생해요. 학습 기록은 이 브라우저에만 저장됩니다.</p></div>;
+}
+
 export default function Home() {
   const [active, setActive] = useState<Subject>("전체");
   const [started, setStarted] = useState(false);
@@ -199,7 +257,7 @@ export default function Home() {
           <div className="top-date">초등 6학년 <span className="avatar">학</span></div>
         </header>
 
-        {active === "국어" ? <KoreanLearningRoom /> : <>
+        {active === "국어" ? <KoreanLearningRoom /> : active === "영어" ? <EnglishLearningRoom /> : <>
         <section className="welcome">
           <div>
             <span className="welcome-tag">오늘의 배움</span>
