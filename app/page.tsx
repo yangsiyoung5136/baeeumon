@@ -107,74 +107,39 @@ const koreanLessons: KoreanLesson[] = [
   }
 ];
 
+type KoreanAttempt = {id:string;lessonId:string;title:string;category:string;date:string;score:number;total:number;answers:number[];wrong:number[]};
+const HISTORY_KEY="baeeumon-korean-history-v1";
+const questionType=(q:string)=>q.includes("중심")||q.includes("목적")?"중심 내용":q.includes("일치")||q.includes("알맞지")?"내용 확인":q.includes("까닭")||q.includes("이유")?"원인과 결과":q.includes("무엇")?"세부 정보":"내용 이해";
+
 function KoreanLearningRoom() {
-  const [lessonId, setLessonId] = useState("environment");
-  const [index, setIndex] = useState(0);
-  const [selected, setSelected] = useState<number | null>(null);
-  const [checked, setChecked] = useState(false);
-  const [answers, setAnswers] = useState<(number | null)[]>([]);
-  const [finished, setFinished] = useState(false);
-  const [recorded, setRecorded] = useState(false);
-  const lesson = koreanLessons.find((item) => item.id === lessonId) ?? koreanLessons[0];
-  const current = lesson.questions[index];
-  const score = answers.reduce<number>((total, value, i) => total + (value !== null && value === lesson.questions[i].answer ? 1 : 0), 0);
-
-  function chooseLesson(id: string) {
-    setLessonId(id); setIndex(0); setSelected(null); setChecked(false); setAnswers([]); setFinished(false); setRecorded(false);
-  }
-  function submitAnswer() {
-    if (selected === null) return;
-    setAnswers((prev) => { const next = [...prev]; next[index] = selected; return next; });
-    setChecked(true);
-  }
-  function nextQuestion() {
-    if (index === lesson.questions.length - 1) {
-      setFinished(true);
-      if (!recorded) {
-        const total = Number(localStorage.getItem("baeeumon-completed") || "0") + 1;
-        localStorage.setItem("baeeumon-completed", String(total));
-        window.dispatchEvent(new Event("baeeumon-completed"));
-        setRecorded(true);
-      }
-      return;
-    }
-    setIndex((prev) => prev + 1); setSelected(null); setChecked(false);
-  }
-  function retry() {
-    setIndex(0); setSelected(null); setChecked(false); setAnswers([]); setFinished(false); setRecorded(false);
-  }
-
-  return (
-    <div className="korean-room">
-      <div className="room-heading">
-        <div><span className="eyebrow">KOREAN READING</span><h2>국어 학습실</h2><p>관심 있는 주제를 골라 읽고 생각하며 독해력을 키워 봐요.</p></div>
-        <span className="room-level">초등 6학년 · 기본</span>
-      </div>
-      <section className="topic-panel">
-        <div className="topic-heading"><div><span className="eyebrow">CHOOSE A TOPIC</span><h3>어떤 글을 읽어 볼까요?</h3></div><span>{koreanLessons.length}개 지문</span></div>
-        <div className="topic-list">
-          {koreanLessons.map((item) => <button key={item.id} className={"topic-button" + (lessonId === item.id ? " active" : "")} onClick={() => chooseLesson(item.id)}><span>{item.category}</span><strong>{item.title}</strong>{lessonId === item.id ? <b>선택됨</b> : null}</button>)}
-        </div>
-      </section>
-      <section className="reading-card">
-        <div className="reading-title"><span className="reading-icon">▤</span><div><span className="eyebrow">오늘의 비문학 읽기 · {lesson.category}</span><h3>{lesson.title}</h3></div></div>
-        <div className="passage">{lesson.paragraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}</div>
-      </section>
-      <section className="quiz-card">
-        <div className="quiz-top"><div><span className="eyebrow">COMPREHENSION QUIZ</span><h3>읽은 내용을 확인해 봐요</h3></div><span className="quiz-count">{finished ? "학습 완료" : (index + 1) + " / " + lesson.questions.length + " 문제"}</span></div>
-        <div className="progress-track"><div className="progress-fill" style={{ width: (finished ? 100 : ((index + 1) / lesson.questions.length) * 100) + "%" }} /></div>
-        {finished ? (
-          <div className="result-panel"><div className="result-mark">✓</div><h3>국어 학습을 마쳤어요!</h3><p>5문제 중 <strong>{score}문제</strong>를 맞혔어요.</p><div className="result-score">{Math.round(score / lesson.questions.length * 100)}<small>점</small></div><p className="result-tip">{score === 5 ? "모든 문제를 맞혔어요. 글의 내용을 꼼꼼하게 이해했네요!" : "틀린 문제의 해설을 다시 읽고 한 번 더 도전해 보세요."}</p><button className="primary" onClick={retry}>다시 풀기</button></div>
-        ) : (
-          <>
-            <div className="question-label">문제 {index + 1}</div><h4 className="korean-question">{current.q}</h4>
-            <div className="korean-choices">{current.choices.map((choice, i) => <button key={choice} disabled={checked} className={"korean-choice" + (selected === i ? " selected" : "") + (checked && i === current.answer ? " correct" : "") + (checked && selected === i && selected !== current.answer ? " incorrect" : "")} onClick={() => setSelected(i)}><span>{i + 1}</span>{choice}{checked && i === current.answer ? <b>정답</b> : null}</button>)}</div>
-            {checked ? <div className={"answer-explanation " + (selected === current.answer ? "right" : "wrong")}><strong>{selected === current.answer ? "정답이에요!" : "아쉽지만 다시 배워 봐요."}</strong><p>{current.explain}</p><button className="primary" onClick={nextQuestion}>{index === lesson.questions.length - 1 ? "결과 확인하기" : "다음 문제"} <span>→</span></button></div> : <button className="primary korean-submit" disabled={selected === null} onClick={submitAnswer}>정답 확인하기</button>}
-          </>
-        )}
-      </section>
-    </div>
-  );
+ const [lessonId,setLessonId]=useState("environment"),[index,setIndex]=useState(0),[selected,setSelected]=useState<number|null>(null),[checked,setChecked]=useState(false),[answers,setAnswers]=useState<(number|null)[]>([]),[finished,setFinished]=useState(false),[recorded,setRecorded]=useState(false),[history,setHistory]=useState<KoreanAttempt[]>([]),[reviewMode,setReviewMode]=useState(false),[wrongIndexes,setWrongIndexes]=useState<number[]>([]);
+ const [historyLoaded,setHistoryLoaded]=useState(false);
+ const lesson=koreanLessons.find(x=>x.id===lessonId)??koreanLessons[0];
+ const questionIndexes=reviewMode?wrongIndexes:lesson.questions.map((_,i)=>i);
+ const actualIndex=questionIndexes[index]??0,current=lesson.questions[actualIndex];
+ const score=answers.reduce<number>((n,v,i)=>n+(v!==null&&v===lesson.questions[i].answer?1:0),0);
+ const attempts=history.filter(x=>x.lessonId===lessonId),bestScore=attempts.reduce((n,x)=>Math.max(n,x.score),0),latest=attempts[0];
+ const overallRight=history.reduce((n,x)=>n+x.score,0),overallTotal=history.reduce((n,x)=>n+x.total,0);
+ const typeStats=(()=>{const d:Record<string,{right:number;total:number}>={};for(const h of history){const l=koreanLessons.find(x=>x.id===h.lessonId);if(!l)continue;for(let i=0;i<h.answers.length;i++){const t=questionType(l.questions[i]?.q??"");d[t]??={right:0,total:0};d[t].total++;if(h.answers[i]===l.questions[i]?.answer)d[t].right++;}}return Object.entries(d).sort((x,y)=>x[1].right/x[1].total-y[1].right/y[1].total);})();
+ useEffect(()=>{try{const raw=localStorage.getItem(HISTORY_KEY);if(raw)setHistory(JSON.parse(raw) as KoreanAttempt[]);}catch{setHistory([]);}setHistoryLoaded(true);},[]);
+ function persist(next:KoreanAttempt[]){setHistory(next);localStorage.setItem(HISTORY_KEY,JSON.stringify(next));}
+ function chooseLesson(id:string){setLessonId(id);setIndex(0);setSelected(null);setChecked(false);setAnswers([]);setFinished(false);setRecorded(false);setReviewMode(false);setWrongIndexes([]);}
+ function submitAnswer(){if(selected===null)return;setAnswers(p=>{const n=[...p];n[actualIndex]=selected;return n;});setChecked(true);}
+ function nextQuestion(){if(index===questionIndexes.length-1){setFinished(true);if(!recorded&&!reviewMode){const final=[...answers];final[actualIndex]=selected as number;const finalScore=final.reduce<number>((n,v,i)=>n+(v!==null&&v===lesson.questions[i].answer?1:0),0);const wrong=lesson.questions.map((_,i)=>i).filter(i=>final[i]!==lesson.questions[i].answer);const entry:KoreanAttempt={id:Date.now().toString(),lessonId,title:lesson.title,category:lesson.category,date:new Date().toLocaleString("ko-KR"),score:finalScore,total:lesson.questions.length,answers:final.map(v=>v??-1),wrong};persist([entry,...history].slice(0,100));const total=Number(localStorage.getItem("baeeumon-completed")||"0")+1;localStorage.setItem("baeeumon-completed",String(total));window.dispatchEvent(new Event("baeeumon-completed"));setRecorded(true);}return;}setIndex(p=>p+1);setSelected(null);setChecked(false);}
+ function retry(){setIndex(0);setSelected(null);setChecked(false);setAnswers([]);setFinished(false);setRecorded(false);setReviewMode(false);setWrongIndexes([]);}
+ function startWrongReview(){if(!latest||!latest.wrong.length)return;setWrongIndexes(latest.wrong);setIndex(0);setSelected(null);setChecked(false);setAnswers([]);setFinished(false);setRecorded(false);setReviewMode(true);}
+ function closeWrongReview(){retry();}
+ return <div className="korean-room">
+  <div className="room-heading"><div><span className="eyebrow">KOREAN READING</span><h2>국어 학습실</h2><p>읽고 풀고 복습하며 독해력을 키워 봐요.</p></div><span className="room-level">초등 6학년 · 기본</span></div>
+  <section className="topic-panel"><div className="topic-heading"><div><span className="eyebrow">CHOOSE A TOPIC</span><h3>어떤 글을 읽어 볼까요?</h3></div><span>{koreanLessons.length}개 지문</span></div><div className="topic-list">{koreanLessons.map(item=>{const rs=history.filter(h=>h.lessonId===item.id),best=rs.reduce((n,h)=>Math.max(n,h.score),0);return <button key={item.id} className={"topic-button"+(lessonId===item.id?" active":"")} onClick={()=>chooseLesson(item.id)}><span>{item.category}</span><strong>{item.title}</strong><small> {rs.length?"학습 "+rs.length+"회 · 최고 "+best+"/5":"아직 학습 기록 없음"}</small>{lessonId===item.id?<b>선택됨</b>:null}</button>;})}</div></section>
+  <section className="korean-record-overview"><div className="record-stat"><small>전체 학습</small><strong>{history.length}<em>회</em></strong></div><div className="record-stat"><small>전체 정답률</small><strong>{overallTotal?Math.round(overallRight/overallTotal*100):0}<em>%</em></strong></div><div className="record-stat"><small>이 지문 최고 점수</small><strong>{bestScore}<em>/5</em></strong></div></section>
+  <section className="reading-card"><div className="reading-title"><span className="reading-icon">▤</span><div><span className="eyebrow">{reviewMode?"WRONG ANSWER REVIEW":"오늘의 비문학 읽기 · "+lesson.category}</span><h3>{reviewMode?"틀린 문제 다시 풀기":lesson.title}</h3></div></div>{!reviewMode?<div className="passage">{lesson.paragraphs.map((p,i)=><p key={i}>{p}</p>)}</div>:<p className="review-intro">최근 학습에서 틀린 문제 {wrongIndexes.length}개를 다시 풀어 봐요.</p>}</section>
+  <section className="quiz-card"><div className="quiz-top"><div><span className="eyebrow">COMPREHENSION QUIZ</span><h3>{reviewMode?"오답 복습":"읽은 내용을 확인해 봐요"}</h3></div><span className="quiz-count">{finished?"학습 완료":(index+1)+" / "+questionIndexes.length+" 문제"}</span></div><div className="progress-track"><div className="progress-fill" style={{width:(finished?100:((index+1)/questionIndexes.length)*100)+"%"}}/></div>
+  {finished?<div className="result-panel"><div className="result-mark">✓</div><h3>{reviewMode?"오답 복습을 마쳤어요!":"국어 학습을 마쳤어요!"}</h3><p>{reviewMode?wrongIndexes.length+"개 오답 문제를 다시 확인했어요.":lesson.questions.length+"문제 중 "+score+"문제를 맞혔어요."}</p>{!reviewMode?<><div className="result-score">{Math.round(score/lesson.questions.length*100)}<small>점</small></div><p className="result-tip">{score===5?"모든 문제를 맞혔어요!":"틀린 문제의 해설을 다시 읽고 오답 복습을 해 보세요."}</p></>:null}<div className="result-actions">{reviewMode?<button className="primary" onClick={closeWrongReview}>학습 화면으로 돌아가기</button>:<><button className="primary" onClick={retry}>다시 풀기</button>{latest?.wrong.length?<button className="secondary-action" onClick={startWrongReview}>틀린 문제 복습하기</button>:null}</>}</div></div>:<><div className="question-label">문제 {index+1} · {questionType(current.q)}</div><h4 className="korean-question">{current.q}</h4><div className="korean-choices">{current.choices.map((choice,i)=><button key={choice} disabled={checked} className={"korean-choice"+(selected===i?" selected":"")+(checked&&i===current.answer?" correct":"")+(checked&&selected===i&&selected!==current.answer?" incorrect":"")} onClick={()=>setSelected(i)}><span>{i+1}</span>{choice}{checked&&i===current.answer?<b>정답</b>:null}</button>)}</div>{checked?<div className={"answer-explanation "+(selected===current.answer?"right":"wrong")}><strong>{selected===current.answer?"정답이에요!":"아쉽지만 다시 배워 봐요."}</strong><p>{current.explain}</p><button className="primary" onClick={nextQuestion}>{index===questionIndexes.length-1?"결과 확인하기":"다음 문제"} →</button></div>:<button className="primary korean-submit" disabled={selected===null} onClick={submitAnswer}>정답 확인하기</button>}</>}</section>
+  {!reviewMode?<><section className="record-grid"><div className="record-card"><div className="record-card-head"><div><span className="eyebrow">MY PROGRESS</span><h3>이 지문 학습 기록</h3></div><span>{attempts.length}회</span></div>{attempts.length?<div className="attempt-list">{attempts.slice(0,4).map(h=><div className="attempt-row" key={h.id}><span>{h.date}</span><strong>{h.score}/{h.total}점</strong><small>{Math.round(h.score/h.total*100)}%</small></div>)}</div>:<p className="empty-record">문제를 풀면 결과가 여기에 저장돼요.</p>}{latest?.wrong.length?<button className="secondary-action full-action" onClick={startWrongReview}>최근 오답 {latest.wrong.length}개 복습하기</button>:null}</div>
+  <div className="record-card"><div className="record-card-head"><div><span className="eyebrow">READING SKILLS</span><h3>독해 유형별 정답률</h3></div></div>{typeStats.length?<div className="type-stat-list">{typeStats.map(([t,v])=><div className="type-stat" key={t}><div><span>{t}</span><strong>{Math.round(v.right/v.total*100)}%</strong></div><div className="type-track"><div style={{width:(v.right/v.total*100)+"%"}}/></div></div>)}</div>:<p className="empty-record">학습 기록이 쌓이면 취약한 독해 유형을 분석해 드려요.</p>}</div></section>
+  <section className="record-card history-card"><div className="record-card-head"><div><span className="eyebrow">LEARNING HISTORY</span><h3>최근 학습 결과</h3></div><span>최대 100회 저장</span></div>{history.length?<div className="attempt-list">{history.slice(0,8).map(h=><div className="attempt-row history-row" key={h.id}><span>{h.date} · {h.category} · {h.title}</span><strong>{h.score}/{h.total}점</strong><small>{Math.round(h.score/h.total*100)}%</small></div>)}</div>:<p className="empty-record">아직 완료한 학습이 없어요.</p>}</section><p className="record-note">학습 기록은 현재 사용 중인 브라우저에 저장돼요. 다른 기기나 브라우저와 자동으로 공유되지는 않아요.</p></>:null}
+ </div>;
 }
 
 export default function Home() {
