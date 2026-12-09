@@ -42,7 +42,7 @@ function KoreanLearningRoom() {
   const [finished, setFinished] = useState(false);
   const [recorded, setRecorded] = useState(false);
   const current = koreanQuestions[index];
-  const score = answers.reduce((total, value, i) => total + (value === koreanQuestions[i].answer ? 1 : 0), 0);
+  const score = answers.reduce<number>((total: number, value: number | null, i: number) => total + (value !== null && value === koreanQuestions[i].answer ? 1 : 0), 0);
 
   function submitAnswer() {
     if (selected === null) return;
