@@ -210,6 +210,63 @@ return <div className="english-room">
 <p className="record-note">발음은 기기와 브라우저의 음성 기능을 이용해 재생해요. 학습 기록은 이 브라우저에만 저장됩니다.</p></div>;
 }
 
+
+type MQ={id:string;unit:string;level:string;kind:string;prompt:string;choices:string[];answer:number;explain:string};
+const mathBank:MQ[]=[
+["f1","분수의 나눗셈","기본","계산","3/4 ÷ 1/2의 값은?",["3/8","1","1과 1/2","2"],2,"나누는 수의 역수를 곱해 3/4 × 2/1 = 6/4 = 1과 1/2입니다."],
+["f2","분수의 나눗셈","응용","문장제","리본 2와 1/2 m를 1/4 m씩 자르면 몇 조각인가요?",["5","8","10","12"],2,"2와 1/2 ÷ 1/4 = 5/2 × 4 = 10조각입니다."],
+["f3","분수의 나눗셈","사고력","추론","어떤 수를 2/3으로 나누었더니 3/2입니다. 어떤 수일까요?",["1","2/3","3/4","1과 1/3"],0,"어떤 수 = 3/2 × 2/3 = 1입니다."],
+["f4","분수의 나눗셈","응용","비교","계산 결과가 가장 큰 것은?",["1/2 ÷ 1/4","1/2 ÷ 1/2","1/2 ÷ 1","1/2 ÷ 2"],0,"각각 2, 1, 1/2, 1/4이므로 첫 번째가 가장 큽니다."],
+["d1","소수의 나눗셈","기본","계산","4.8 ÷ 0.6은?",["0.8","8","80","2.88"],1,"두 수에 10을 곱해 48 ÷ 6 = 8입니다."],
+["d2","소수의 나눗셈","응용","문장제","물 7.5 L를 병 하나에 0.5 L씩 담으면 몇 병인가요?",["10","12","15","20"],2,"7.5 ÷ 0.5 = 75 ÷ 5 = 15병입니다."],
+["d3","소수의 나눗셈","사고력","추론","어떤 수를 0.4로 나누었더니 3.5입니다. 어떤 수일까요?",["0.14","1.4","8.75","14"],1,"어떤 수 = 3.5 × 0.4 = 1.4입니다."],
+["d4","소수의 나눗셈","응용","계산","12.6 ÷ 0.3을 바르게 계산한 것은?",["126 ÷ 3 = 42","12.6 ÷ 3 = 4.2","126 ÷ 30 = 4.2","1.26 ÷ 3 = 0.42"],0,"두 수에 10을 곱해 126 ÷ 3 = 42입니다."],
+["r1","비와 비율","기본","개념","빨간 구슬 3개, 파란 구슬 5개일 때 빨간 구슬과 파란 구슬의 비는?",["5:3","3:5","3:8","5:8"],1,"비교하는 순서대로 쓰므로 3:5입니다."],
+["r2","비와 비율","응용","비율","40명 중 10명이 안경을 썼습니다. 비율은 몇 %인가요?",["10%","20%","25%","40%"],2,"10 ÷ 40 = 0.25이므로 25%입니다."],
+["r3","비와 비율","사고력","추론","남학생:여학생이 2:3이고 모두 25명입니다. 여학생은?",["10명","12명","15명","18명"],2,"전체 5부분 중 한 부분은 5명이고 여학생은 3부분인 15명입니다."],
+["r4","비와 비율","응용","비교","비율이 가장 큰 것은?",["1/4","0.3","28%","0.29"],1,"각각 25%, 30%, 28%, 29%이므로 0.3이 가장 큽니다."],
+["c1","원의 넓이","기본","계산","반지름 3 cm인 원의 넓이는? (원주율 3.14)",["9.42","18.84","28.26","37.68"],2,"3 × 3 × 3.14 = 28.26 cm²입니다."],
+["c2","원의 넓이","응용","계산","지름 10 cm인 원의 넓이는? (원주율 3.14)",["31.4","50","78.5","314"],2,"반지름은 5 cm이므로 5 × 5 × 3.14 = 78.5 cm²입니다."],
+["c3","원의 넓이","사고력","추론","원의 반지름이 2배가 되면 넓이는 몇 배가 되나요?",["2배","3배","4배","8배"],2,"넓이는 반지름의 제곱에 비례하므로 4배입니다."],
+["c4","원의 넓이","응용","문장제","반지름 4 m인 원 모양 화단의 넓이는? (원주율 3)",["12","24","48","64"],2,"4 × 4 × 3 = 48 m²입니다."],
+["v1","직육면체의 부피","기본","계산","가로 4 cm, 세로 3 cm, 높이 5 cm인 직육면체의 부피는?",["12","20","60","80"],2,"4 × 3 × 5 = 60 cm³입니다."],
+["v2","직육면체의 부피","응용","계산","모서리가 2 cm인 정육면체의 부피는?",["6","8","12","16"],1,"2 × 2 × 2 = 8 cm³입니다."],
+["v3","직육면체의 부피","사고력","추론","직육면체의 가로만 2배로 늘리면 부피는?",["절반","2배","4배","변하지 않음"],1,"가로만 2배가 되므로 부피도 2배입니다."],
+["v4","직육면체의 부피","응용","계산","부피 120 cm³, 가로 6 cm, 세로 4 cm인 직육면체의 높이는?",["4","5","6","8"],1,"120 ÷ (6 × 4) = 5 cm입니다."],
+["p1","비례식과 비례배분","기본","계산","2:3 = 8:□에서 □는?",["10","12","14","16"],1,"2가 8이 되려면 4배이므로 3도 4배인 12입니다."],
+["p2","비례식과 비례배분","응용","비례배분","사탕 30개를 2:3으로 나눌 때 큰 쪽은 몇 개인가요?",["12","15","18","20"],2,"전체 5부분 중 한 부분은 6개이므로 큰 쪽은 18개입니다."],
+["p3","비례식과 비례배분","사고력","추론","두 수의 비가 4:5이고 작은 수가 28이면 큰 수는?",["30","32","35","40"],2,"4부분이 28이므로 한 부분은 7, 큰 수는 35입니다."],
+["p4","비례식과 비례배분","응용","계산","3:7 = □:21에서 □는?",["6","9","12","15"],1,"7이 21이 되려면 3배이므로 3도 3배인 9입니다."]
+].map(x=>({id:x[0],unit:x[1],level:x[2],kind:x[3],prompt:x[4],choices:x[5],answer:x[6],explain:x[7]}));
+type MathAttempt={id:string;date:string;unit:string;score:number;total:number;wrong:string[];questionIds:string[]};
+const MATH_KEY="baeeumon-math-history-v1";
+function MathLearningRoom(){
+ const units=["전체 단원",...Array.from(new Set(mathBank.map(q=>q.unit)))];
+ const [unit,setUnit]=useState("전체 단원"),[level,setLevel]=useState("전체"),[count,setCount]=useState(10);
+ const [quiz,setQuiz]=useState<MQ[]>([]),[qi,setQi]=useState(0),[picked,setPicked]=useState<number|null>(null),[confirmed,setConfirmed]=useState(false),[finished,setFinished]=useState(false),[given,setGiven]=useState<number[]>([]);
+ const [seconds,setSeconds]=useState(300),[timerOn,setTimerOn]=useState(false),[history,setHistory]=useState<MathAttempt[]>([]),[wrongIds,setWrongIds]=useState<string[]>([]);
+ useEffect(()=>{try{const v=localStorage.getItem(MATH_KEY);if(v)setHistory(JSON.parse(v) as MathAttempt[]);}catch{setHistory([]);}},[]);
+ useEffect(()=>{if(!timerOn||finished)return;const t=window.setInterval(()=>setSeconds(s=>{if(s<=1){window.clearInterval(t);setTimerOn(false);return 0;}return s-1;}),1000);return()=>window.clearInterval(t);},[timerOn,finished]);
+ const pool=mathBank.filter(q=>(unit==="전체 단원"||q.unit===unit)&&(level==="전체"||q.level===level));
+ const current=quiz[qi],score=given.reduce((n,v,i)=>n+(v===quiz[i]?.answer?1:0),0),right=history.reduce((n,h)=>n+h.score,0),total=history.reduce((n,h)=>n+h.total,0);
+ function save(a:number[],items:MQ[]){const wrong=items.filter((q,i)=>a[i]!==q.answer).map(q=>q.id);setWrongIds(wrong);const h:MathAttempt={id:Date.now().toString(),date:new Date().toLocaleString("ko-KR"),unit,score:a.reduce((n,v,i)=>n+(v===items[i].answer?1:0),0),total:items.length,wrong,questionIds:items.map(q=>q.id)};const next=[h,...history].slice(0,100);setHistory(next);localStorage.setItem(MATH_KEY,JSON.stringify(next));const n=Number(localStorage.getItem("baeeumon-completed")||"0")+1;localStorage.setItem("baeeumon-completed",String(n));window.dispatchEvent(new Event("baeeumon-completed"));}
+ function start(wrongOnly=false){const base=wrongOnly?mathBank.filter(q=>wrongIds.includes(q.id)):pool;const list=[...base].sort(()=>Math.random()-.5).slice(0,wrongOnly?wrongIds.length:Math.min(count,base.length));if(!list.length)return;setQuiz(list);setQi(0);setPicked(null);setConfirmed(false);setFinished(false);setGiven([]);setSeconds(Math.max(180,list.length*45));setTimerOn(true);}
+ function submit(){if(picked===null)return;setGiven(a=>{const b=[...a];b[qi]=picked;return b;});setConfirmed(true);}
+ function finish(){const a=Array.from({length:quiz.length},(_,i)=>given[i]??-1);setGiven(a);setTimerOn(false);setFinished(true);save(a,quiz);}
+ function next(){const a=[...given];a[qi]=picked??-1;if(qi===quiz.length-1){setGiven(a);setTimerOn(false);setFinished(true);save(a,quiz);}else{setGiven(a);setQi(q=>q+1);setPicked(null);setConfirmed(false);}}
+ const pct=total?Math.round(right/total*100):0;
+ const stats=units.slice(1).map(u=>{const qs=history.flatMap(h=>h.questionIds.map((id,i)=>({q:mathBank.find(x=>x.id===id),ok:!h.wrong.includes(id)}))).filter(x=>x.q?.unit===u);return {unit:u,n:qs.length,rate:qs.length?Math.round(qs.filter(x=>x.ok).length/qs.length*100):0};}).filter(x=>x.n).sort((a,b)=>a.rate-b.rate);
+ return <div className="math-room">
+ <div className="room-heading"><div><span className="eyebrow">MATH LEARNING</span><h2>수학 학습실</h2><p>개념을 이해하고 다양한 문제를 풀며 수학적 사고력을 키워요.</p></div><span className="room-level">초등 6학년 · 기본~도전</span></div>
+ <div className="math-overview"><div><small>누적 학습</small><strong>{history.length}회</strong></div><div><small>누적 정답률</small><strong>{pct}%</strong></div><div><small>문제 은행</small><strong>{mathBank.length}문제</strong></div></div>
+ <section className="math-settings"><div className="math-setting-head"><div><span className="eyebrow">CUSTOM PRACTICE</span><h3>나에게 맞는 문제 만들기</h3></div></div><label>학습 단원</label><div className="math-pills">{units.map(u=><button key={u} className={unit===u?"active":""} onClick={()=>setUnit(u)}>{u}</button>)}</div><label>문제 난이도</label><div className="math-pills">{["전체","기본","응용","사고력"].map(l=><button key={l} className={level===l?"active":""} onClick={()=>setLevel(l)}>{l}</button>)}</div><div className="math-setting-bottom"><label>문제 수 <select value={count} onChange={e=>setCount(Number(e.target.value))}><option value={5}>5문제</option><option value={10}>10문제</option><option value={20}>20문제</option><option value={50}>50문제</option></select></label><span>선택한 조건의 문제 {pool.length}개</span><button className="primary" disabled={!pool.length} onClick={()=>start()}>시험 시작하기 →</button></div></section>
+ {quiz.length===0?<section className="math-intro"><div className="math-symbol">∑</div><h3>오늘의 수학 도전을 시작해 볼까요?</h3><p>단원과 난이도를 고르면 문제를 무작위로 출제해요. 답을 제출하면 풀이 과정을 확인할 수 있어요.</p><div className="math-type-grid"><div><b>01</b><strong>기본 계산</strong><span>핵심 개념과 계산 연습</span></div><div><b>02</b><strong>실생활 응용</strong><span>문장제와 상황 해결</span></div><div><b>03</b><strong>사고력 도전</strong><span>비교와 추론</span></div></div></section>:<section className="english-panel math-quiz-panel"><div className="english-panel-head"><div><span className="eyebrow">MATH QUIZ · {current?.unit}</span><h3>{finished?"학습 결과":"문제 "+(qi+1)+" / "+quiz.length}</h3></div><span className="english-timer">⏱ {Math.floor(seconds/60)}:{String(seconds%60).padStart(2,"0")}</span></div>
+ {seconds===0&&!finished?<div className="answer-explanation wrong"><strong>시간이 끝났어요.</strong><p>지금까지 제출한 답으로 결과를 확인해요.</p><button className="primary" onClick={finish}>결과 확인하기</button></div>:null}
+ {finished?<div className="result-panel"><div className="result-mark">✓</div><h3>수학 학습을 마쳤어요!</h3><div className="result-score">{score}<small> / {quiz.length} 정답</small></div><p>{Math.round(score/quiz.length*100)}% 정답률 · 결과가 저장됐어요.</p><div className="result-actions"><button className="primary" onClick={()=>start()}>같은 조건으로 다시 풀기</button>{wrongIds.length>0?<button className="secondary-action" onClick={()=>start(true)}>오답만 다시 풀기 ({wrongIds.length})</button>:null}</div><div className="math-review-list">{quiz.map((q,i)=><div key={q.id}><strong>{i+1}. {q.unit} · {q.level}</strong><p>{q.prompt}</p><span className={given[i]===q.answer?"math-right":"math-wrong"}>{given[i]===q.answer?"정답":"오답 또는 미응답"} · 정답: {q.choices[q.answer]}</span><small>{q.explain}</small></div>)}</div></div>:current&&seconds>0?<><div className="english-progress"><span>{current.level} · {current.kind}</span><div><i style={{width:((qi+1)/quiz.length*100)+"%"}}/></div><b>{qi+1}/{quiz.length}</b></div><h4 className="math-question">{current.prompt}</h4><div className="korean-choices">{current.choices.map((x,i)=><button key={i} disabled={confirmed} className={"korean-choice"+(picked===i?" selected":"")+(confirmed&&i===current.answer?" correct":"")+(confirmed&&picked===i&&picked!==current.answer?" incorrect":"")} onClick={()=>setPicked(i)}><span>{i+1}</span>{x}{confirmed&&i===current.answer?<b>정답</b>:null}</button>)}</div>{confirmed?<div className={"answer-explanation "+(picked===current.answer?"right":"wrong")}><strong>{picked===current.answer?"정답이에요!":"풀이를 확인해 봐요."}</strong><p>{current.explain}</p><button className="primary" onClick={next}>{qi===quiz.length-1?"결과 확인하기":"다음 문제 →"}</button></div>:<button className="primary korean-submit" disabled={picked===null} onClick={submit}>답안 확인하기</button>}</>:null}</section>}
+ <section className="math-records"><div className="record-card"><div className="record-card-head"><div><span className="eyebrow">MY MATH PROGRESS</span><h3>최근 학습 기록</h3></div><span>{history.length}회</span></div>{history.length?history.slice(0,10).map(h=><div className="attempt-row" key={h.id}><span>{h.date} · {h.unit}</span><strong>{h.score}/{h.total}점</strong><small>{Math.round(h.score/h.total*100)}%</small></div>):<p className="empty-record">시험을 완료하면 기록이 저장돼요.</p>}</div><div className="record-card"><div className="record-card-head"><div><span className="eyebrow">WEAK UNIT ANALYSIS</span><h3>단원별 정답률</h3></div></div>{stats.length?stats.map(s=><div className="type-stat" key={s.unit}><div><span>{s.unit}</span><strong>{s.rate}%</strong></div><div className="type-track"><div style={{width:s.rate+"%"}}/></div></div>):<p className="empty-record">문제를 풀면 취약 단원을 분석해요.</p>}</div></section>
+ <p className="record-note">문제는 미리 만든 학습 자료에서 무작위로 출제돼요. 학습 기록은 이 브라우저에 저장됩니다.</p></div>;
+}
+
 export default function Home() {
   const [active, setActive] = useState<Subject>("전체");
   const [started, setStarted] = useState(false);
@@ -267,7 +324,7 @@ export default function Home() {
           <div className="top-date">초등 6학년 <span className="avatar">학</span></div>
         </header>
 
-        {active === "국어" ? <KoreanLearningRoom /> : active === "영어" ? <EnglishLearningRoom /> : <>
+        {active === "국어" ? <KoreanLearningRoom /> : active === "영어" ? <EnglishLearningRoom /> : active === "수학" ? <MathLearningRoom /> : <>
         <section className="welcome">
           <div>
             <span className="welcome-tag">오늘의 배움</span>
