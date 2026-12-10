@@ -368,7 +368,7 @@ export default function Home() {
             <div className="practice-empty"><span>✎</span><div><strong>짧은 문제로 실력을 확인해 봐요.</strong><p>위에서 학습하기를 누르면 문제 풀이가 시작돼요.</p></div></div>
           ) : (
             <div className="question-box">
-              <div className="question-meta"><span>{active === "수학" ? "수학" : "국어"} · 확인 문제</span><span>1 / 1</span></div>
+              <div className="question-meta"><span>학습 · 확인 문제</span><span>1 / 1</span></div>
               <h3>{currentQuestion.q}</h3>
               <div className="choices">{currentQuestion.choices.map((choice, index) => <button key={choice} className={answer === index ? "choice chosen" : "choice"} onClick={() => { setAnswer(index); setDone(false); }}><span>{index + 1}</span>{choice}</button>)}</div>
               {!done ? <button className="primary submit" disabled={answer === null} onClick={finishLesson}>답안 제출하기</button> : (
