@@ -23,3 +23,8 @@
 
 /* Public-release accessibility basics */
 :focus-visible{outline:3px solid #276fbb;outline-offset:3px}button:disabled{cursor:not-allowed}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+.privacy-page{width:min(760px,calc(100% - 32px));margin:0 auto;padding:34px 0 60px;color:var(--ink);line-height:1.8}.privacy-back{display:inline-block;margin-bottom:28px;color:var(--green);font-size:13px;font-weight:700;text-decoration:none}.privacy-page h1{font-size:28px;letter-spacing:-1px;margin:7px 0}.privacy-lead{color:var(--muted);margin:0 0 28px}.privacy-page section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px 21px;margin:12px 0}.privacy-page h2{font-size:16px;margin:0 0 7px}.privacy-page section p{font-size:13px;color:#596779;margin:0;line-height:1.9}.privacy-delete{margin-top:15px}.privacy-message{color:var(--green)!important;font-weight:700;margin-top:12px!important}.privacy-updated{font-size:11px;color:#929dab;text-align:right;margin-top:20px}.privacy-page a:focus-visible{outline:3px solid #276fbb;outline-offset:3px}
+footer a{color:var(--green);text-decoration:underline;text-underline-offset:2px}
+.word-card{width:100%;font:inherit;color:inherit;text-align:center}
+@media(max-width:650px){.privacy-page{padding-top:24px}.privacy-page h1{font-size:23px}.privacy-page section{padding:16px}}
