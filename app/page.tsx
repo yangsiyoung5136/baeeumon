@@ -259,7 +259,7 @@ const sentenceBank=[
 {sentence:"My grandmother grows vegetables in her garden.",translation:"우리 할머니는 정원에서 채소를 기르신다.",kind:"문장 구조",question:"목적어는 무엇인가요?",choices:["My grandmother","grows","vegetables","in her garden"],answer:2,explain:"vegetables는 동사 grows의 대상이므로 목적어입니다."},
 {sentence:"After the rain stopped, the children went outside.",translation:"비가 그친 후 아이들은 밖으로 나갔다.",kind:"문장 해석",question:"After가 나타내는 의미는?",choices:["~한 후에","~하기 전에","~때문에","~에도 불구하고"],answer:0,explain:"After는 시간의 순서를 나타내며 '~한 후에'라는 뜻입니다."}
 ];
-sentenceBank.push(...[,
+sentenceBank.push(...[
 {sentence:"The students planted flowers beside the school gate.",translation:"학생들은 학교 정문 옆에 꽃을 심었다.",kind:"문장 해석",question:"beside가 나타내는 의미는?",choices:["~옆에","~때문에","~동안","~보다"],answer:0,explain:"beside는 위치를 나타내며 '~옆에'라는 뜻입니다."},
 {sentence:"If we save water, we can protect the environment.",translation:"물을 절약하면 환경을 보호할 수 있다.",kind:"문장 해석",question:"조건을 나타내는 부분은?",choices:["If we save water","we can protect","the environment","protect"],answer:0,explain:"If we save water가 '~물을 절약하면'이라는 조건을 나타냅니다."},
 {sentence:"The book on the desk belongs to my sister.",translation:"책상 위에 있는 책은 내 여동생의 것이다.",kind:"문장 구조",question:"on the desk가 꾸며 주는 말은?",choices:["The book","belongs","my sister","to"],answer:0,explain:"on the desk는 책의 위치를 설명하며 The book을 꾸며 줍니다."},
