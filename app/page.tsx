@@ -164,6 +164,64 @@ function KoreanLearningRoom() {
 
 
 type EnglishItem={word:string;meaning:string;pronunciation:string;example?:string;translation?:string;part:string;topic:string;level:number};
+const curatedWordExamples:Record<string,[string,string]> = {
+protect:["We should protect the trees in our town.","우리는 우리 마을의 나무를 보호해야 한다."],
+discover:["Scientists discover new things by asking questions.","과학자들은 질문을 하며 새로운 것을 발견한다."],
+instead:["I walked to school instead of taking the bus.","나는 버스를 타는 대신 걸어서 학교에 갔다."],
+important:["Water is important for every living thing.","물은 모든 생명체에게 중요하다."],
+prepare:["I prepare my school bag every evening.","나는 매일 저녁 학교 가방을 준비한다."],
+different:["The two pictures look different.","두 그림은 서로 달라 보인다."],
+increase:["The number of flowers may increase in spring.","봄에는 꽃의 수가 늘어날 수 있다."],
+carefully:["Please read the directions carefully.","안내문을 주의 깊게 읽어 주세요."],
+reason:["What is the reason for your choice?","네가 그렇게 선택한 이유는 무엇이니?"],
+environment:["We can help the environment by saving water.","물을 절약하면 환경을 돕는 데 보탬이 된다."],
+although:["Although it was cold, we played outside.","추웠지만 우리는 밖에서 놀았다."],
+solve:["We worked together to solve the puzzle.","우리는 퍼즐을 풀기 위해 함께 노력했다."],
+achieve:["She practiced every day to achieve her goal.","그녀는 목표를 이루기 위해 매일 연습했다."],
+advice:["My teacher gave me useful advice.","선생님은 나에게 유용한 조언을 해 주셨다."],
+agree:["I agree with your idea.","나는 네 생각에 동의한다."],
+allow:["The rules allow students to ask questions.","그 규칙은 학생들이 질문하는 것을 허용한다."],
+ancient:["We learned about an ancient city.","우리는 고대 도시에 대해 배웠다."],
+arrive:["The train will arrive at noon.","기차는 정오에 도착할 것이다."],
+attention:["Please pay attention to the speaker.","말하는 사람에게 주의를 기울여 주세요."],
+avoid:["We should avoid wasting food.","우리는 음식을 낭비하는 일을 피해야 한다."],
+balance:["It is important to keep a balance between work and rest.","일과 휴식 사이의 균형을 유지하는 것이 중요하다."],
+behavior:["Kind behavior makes a classroom pleasant.","친절한 행동은 교실을 즐겁게 만든다."],
+benefit:["Walking has many benefits for our health.","걷기는 건강에 많은 이점이 있다."],
+borrow:["Can I borrow this book?","이 책을 빌려도 될까요?"],
+compare:["Let's compare the two answers.","두 답을 비교해 보자."],
+complete:["Please complete the final question.","마지막 문제를 끝내 주세요."],
+continue:["We will continue the lesson tomorrow.","우리는 내일 수업을 이어 갈 것이다."],
+create:["The students create a poster together.","학생들은 함께 포스터를 만든다."],
+decide:["We need to decide where to meet.","우리는 어디에서 만날지 결정해야 한다."],
+describe:["Can you describe what you saw?","네가 본 것을 설명해 줄 수 있니?"],
+develop:["Children develop new skills through practice.","아이들은 연습을 통해 새로운 기술을 발달시킨다."],
+during:["Please stay quiet during the movie.","영화가 상영되는 동안 조용히 해 주세요."],
+effect:["Exercise has a positive effect on health.","운동은 건강에 긍정적인 영향을 준다."],
+effort:["Your effort will help you improve.","너의 노력은 실력을 높이는 데 도움이 될 것이다."],
+energy:["The sun gives Earth light and energy.","태양은 지구에 빛과 에너지를 준다."],
+explain:["Please explain your answer.","답을 설명해 주세요."],
+gather:["We gather leaves in the school garden.","우리는 학교 정원에서 나뭇잎을 모은다."],
+improve:["Reading every day can improve your vocabulary.","매일 책을 읽으면 어휘력을 높일 수 있다."],
+include:["The list includes three important rules.","그 목록에는 중요한 규칙 세 가지가 포함되어 있다."],
+invent:["People invent tools to solve problems.","사람들은 문제를 해결하기 위해 도구를 발명한다."],
+measure:["We measure the length with a ruler.","우리는 자로 길이를 잰다."],
+notice:["Did you notice the small change?","작은 변화를 알아차렸니?"],
+opinion:["Everyone can share an opinion politely.","누구나 정중하게 의견을 나눌 수 있다."],
+practice:["I practice English for ten minutes a day.","나는 하루에 10분씩 영어를 연습한다."],
+produce:["Plants produce food using sunlight.","식물은 햇빛을 이용해 양분을 만든다."],
+recycle:["We recycle paper and plastic bottles.","우리는 종이와 플라스틱병을 재활용한다."],
+reduce:["Turning off lights can reduce energy use.","불을 끄면 에너지 사용을 줄일 수 있다."],
+respect:["We should respect different opinions.","우리는 서로 다른 의견을 존중해야 한다."],
+share:["I share my notes with my classmates.","나는 학급 친구들과 필기를 공유한다."],
+suggest:["I suggest taking a short break.","나는 잠깐 쉬는 것을 제안한다."],
+support:["Our family supports each other.","우리 가족은 서로를 응원하고 돕는다."],
+temperature:["The temperature is lower at night.","밤에는 기온이 더 낮다."],
+tradition:["Making rice cakes is a holiday tradition.","떡을 만드는 것은 명절의 전통이다."],
+volunteer:["My sister is a volunteer at the library.","내 언니는 도서관에서 자원봉사자로 활동한다."],
+wildlife:["The forest is home to much wildlife.","그 숲은 많은 야생 생물의 보금자리다."]
+};
+
 const rawWords=[
 ["protect","보호하다","동사","환경",1],["discover","발견하다","동사","탐구",2],["instead","대신에","부사","기본",2],["important","중요한","형용사","기본",1],["prepare","준비하다","동사","생활",1],["different","다른","형용사","기본",1],["increase","증가하다","동사","과학",2],["carefully","주의 깊게","부사","학습",2],["reason","이유","명사","학습",1],["environment","환경","명사","환경",2],["although","비록 ~일지라도","접속사","문법",3],["solve","해결하다","동사","학습",1],
 ["achieve","성취하다","동사","학습",2],["active","활동적인","형용사","생활",1],["advice","조언","명사","생활",2],["afraid","두려워하는","형용사","감정",1],["agree","동의하다","동사","소통",1],["allow","허락하다","동사","소통",2],["almost","거의","부사","기본",1],["ancient","고대의","형용사","역사",2],["appear","나타나다","동사","기본",1],["area","지역","명사","사회",1],["arrive","도착하다","동사","여행",1],["attention","주의","명사","학습",2],["available","이용할 수 있는","형용사","생활",3],["avoid","피하다","동사","생활",2],
@@ -177,7 +235,7 @@ const rawWords=[
 ["safe","안전한","형용사","생활",1],["share","나누다, 공유하다","동사","소통",1],["similar","비슷한","형용사","학습",2],["solution","해결책","명사","학습",2],["special","특별한","형용사","기본",1],["suggest","제안하다","동사","소통",2],["support","돕다, 지지하다","동사","소통",2],["temperature","온도","명사","과학",2],["tradition","전통","명사","문화",2],["understand","이해하다","동사","학습",1],
 ["useful","유용한","형용사","생활",1],["usually","보통","부사","기본",1],["various","다양한","형용사","기본",2],["weather","날씨","명사","자연",1],["wonder","궁금해하다","동사","감정",1],["wonderful","멋진","형용사","감정",1],["wonderfully","멋지게","부사","기본",2],["wondering","궁금해하는","형용사","감정",2],["volunteer","자원봉사자","명사","사회",2],["wildlife","야생 생물","명사","환경",2]
 ] as const;
-const englishWords:EnglishItem[]=rawWords.map(([word,meaning,part,topic,level])=>({word,meaning,pronunciation:"",part,topic,level}));
+const englishWords:EnglishItem[]=rawWords.map(([word,meaning,part,topic,level])=>({word,meaning,pronunciation:"",part,topic,level,example:curatedWordExamples[word]?.[0],translation:curatedWordExamples[word]?.[1]}));
 type EnglishQuestion={id:string;unit:string;kind:string;prompt:string;choices:string[];answer:number;explain:string};
 const sentenceBank=[
 {sentence:"The little bird sings every morning.",translation:"작은 새는 매일 아침 노래한다.",kind:"문장 구조",question:"이 문장에서 주어는 무엇인가요?",choices:["The little bird","sings","every morning","bird sings"],answer:0,explain:"The little bird가 노래하는 주체이므로 주어입니다."},
@@ -201,6 +259,19 @@ const sentenceBank=[
 {sentence:"My grandmother grows vegetables in her garden.",translation:"우리 할머니는 정원에서 채소를 기르신다.",kind:"문장 구조",question:"목적어는 무엇인가요?",choices:["My grandmother","grows","vegetables","in her garden"],answer:2,explain:"vegetables는 동사 grows의 대상이므로 목적어입니다."},
 {sentence:"After the rain stopped, the children went outside.",translation:"비가 그친 후 아이들은 밖으로 나갔다.",kind:"문장 해석",question:"After가 나타내는 의미는?",choices:["~한 후에","~하기 전에","~때문에","~에도 불구하고"],answer:0,explain:"After는 시간의 순서를 나타내며 '~한 후에'라는 뜻입니다."}
 ];
+sentenceBank.push(...[,
+{sentence:"The students planted flowers beside the school gate.",translation:"학생들은 학교 정문 옆에 꽃을 심었다.",kind:"문장 해석",question:"beside가 나타내는 의미는?",choices:["~옆에","~때문에","~동안","~보다"],answer:0,explain:"beside는 위치를 나타내며 '~옆에'라는 뜻입니다."},
+{sentence:"If we save water, we can protect the environment.",translation:"물을 절약하면 환경을 보호할 수 있다.",kind:"문장 해석",question:"조건을 나타내는 부분은?",choices:["If we save water","we can protect","the environment","protect"],answer:0,explain:"If we save water가 '~물을 절약하면'이라는 조건을 나타냅니다."},
+{sentence:"The book on the desk belongs to my sister.",translation:"책상 위에 있는 책은 내 여동생의 것이다.",kind:"문장 구조",question:"on the desk가 꾸며 주는 말은?",choices:["The book","belongs","my sister","to"],answer:0,explain:"on the desk는 책의 위치를 설명하며 The book을 꾸며 줍니다."},
+{sentence:"Because the road was wet, the driver slowed down.",translation:"도로가 젖어 있었기 때문에 운전자는 속도를 줄였다.",kind:"문장 해석",question:"Because가 나타내는 의미는?",choices:["이유","양보","목적","비교"],answer:0,explain:"Because는 원인을 나타내며 '~이기 때문에'라고 해석합니다."},
+{sentence:"Our class collected cans to help the environment.",translation:"우리 반은 환경을 돕기 위해 캔을 모았다.",kind:"문장 해석",question:"to help the environment가 나타내는 의미는?",choices:["목적","시간","장소","대조"],answer:0,explain:"to help는 '~하기 위해'라는 목적을 나타냅니다."},
+{sentence:"The girl with a red umbrella is waiting for the bus.",translation:"빨간 우산을 든 소녀는 버스를 기다리고 있다.",kind:"문장 구조",question:"주어는 무엇인가요?",choices:["The girl with a red umbrella","is waiting","for the bus","a red umbrella"],answer:0,explain:"The girl with a red umbrella 전체가 문장의 주어입니다."},
+{sentence:"We were tired, but we finished the project.",translation:"우리는 피곤했지만 프로젝트를 끝냈다.",kind:"문장 해석",question:"but이 나타내는 관계는?",choices:["대조","원인","시간","목적"],answer:0,explain:"but은 앞뒤 내용을 대조하며 '하지만'이라는 뜻입니다."},
+{sentence:"A small seed can grow into a large tree.",translation:"작은 씨앗은 큰 나무로 자랄 수 있다.",kind:"문장 해석",question:"문장의 알맞은 해석은?",choices:["작은 씨앗은 큰 나무로 자랄 수 있다.","큰 나무는 씨앗을 먹는다.","씨앗은 자라지 않는다.","나무는 작은 씨앗을 만들 수 없다."],answer:0,explain:"can은 '~할 수 있다', grow into는 '~로 자라다'라는 뜻입니다."},
+{sentence:"The museum is closed on Mondays, so we will visit it on Tuesday.",translation:"박물관은 월요일에 문을 닫아서 우리는 화요일에 방문할 것이다.",kind:"문장 해석",question:"so가 나타내는 의미는?",choices:["결과","대조","양보","조건"],answer:0,explain:"so는 앞 내용에 따른 결과를 나타내며 '그래서'라는 뜻입니다."},
+{sentence:"People use maps when they travel to new places.",translation:"사람들은 새로운 장소로 여행할 때 지도를 사용한다.",kind:"문장 해석",question:"when이 나타내는 의미는?",choices:["시간","이유","목적","대조"],answer:0,explain:"when은 '~할 때'라는 시간의 의미를 나타냅니다."}
+
+]);
 function shuffle<T,>(items:T[]):T[]{const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function makeWordQuestions(kind:string,count:number):EnglishQuestion[]{return shuffle(englishWords).slice(0,count).map((w,i)=>{const distractors=shuffle(englishWords.filter(x=>x.word!==w.word&&x.topic!==w.topic)).slice(0,3);const opts=shuffle([{text:kind==="영어 → 한국어"?w.meaning:w.word,correct:true},...distractors.map(x=>({text:kind==="영어 → 한국어"?x.meaning:x.word,correct:false}))]);return{id:"word-"+w.word+"-"+i,unit:"단어",kind:kind,prompt:kind==="영어 → 한국어"?"'"+w.word+"'의 뜻으로 알맞은 것은?":"'"+w.meaning+"'에 해당하는 영어 단어는?",choices:opts.map(x=>x.text),answer:opts.findIndex(x=>x.correct),explain:w.word+"는 '"+w.meaning+"'라는 뜻입니다. ("+w.topic+" 주제 · "+(w.level===1?"기초":w.level===2?"보통":"도전")+")"};});}
 function makeSentenceQuestions(count:number):EnglishQuestion[]{return shuffle(sentenceBank).slice(0,count).map((s,i)=>({id:"sentence-"+i+"-"+s.sentence,unit:"문장",kind:s.kind,prompt:"'"+s.sentence+"'\n"+s.question,choices:s.choices,answer:s.answer,explain:s.explain+"\n해석: "+s.translation}));}
