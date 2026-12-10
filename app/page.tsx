@@ -126,6 +126,14 @@ technology:[
 {q:"재활용 과정에서 종류별 분류와 이물질 제거가 필요한 까닭은?",choices:["재료 특성에 맞게 처리해야 새 자원으로 활용하기 쉽기 때문에","물건의 색을 같게 만들기 위해","재활용품 무게를 늘리기 위해","새로운 쓰레기를 만들기 위해"],answer:0,explain:"재료마다 처리 방법이 다르므로 종류를 나누고 이물질을 제거해야 재활용하기 쉽습니다."}]
 };
 for(const lesson of koreanLessons){lesson.questions.push(...(deeperKoreanQuestions[lesson.id]??[]));}
+const reasoningKoreanQuestions:Record<string,KoreanQuestion[]> = {
+environment:[{q:"도시의 나무를 가꾸는 실천이 필요한 가장 중요한 이유는 무엇인가요?",choices:["도시의 모든 건물을 없애기 위해","나무가 주는 환경적 이점을 오래 유지하기 위해","도로의 길이를 늘리기 위해","계절의 변화를 막기 위해"],answer:1,explain:"나무가 주는 그늘과 생물의 서식 공간 등을 오래 유지하려면 심고 돌보는 일이 모두 중요합니다."}],
+science:[{q:"구름 속 물방울이 충분히 커지고 무거워진 뒤 일어나는 일은 무엇인가요?",choices:["공기 중으로 모두 사라진다.","땅으로 떨어져 비가 된다.","바로 바닷물로 바뀐다.","햇빛으로 변한다."],answer:1,explain:"물방울이 서로 합쳐져 무거워지면 공기 중에 떠 있기 어려워져 땅으로 떨어집니다."}],
+society:[{q:"도서관에 컴퓨터와 정보 검색 기회를 마련하는 것은 어떤 역할을 보여 주나요?",choices:["책만 보관하는 역할","주민의 정보 접근과 배움을 돕는 역할","어린이만 이용하게 하는 역할","주민 참여를 제한하는 역할"],answer:1,explain:"컴퓨터와 정보 검색 기회는 도서관이 주민의 정보 접근과 배움을 지원한다는 점을 보여 줍니다."}],
+history:[{q:"해시계와 물시계의 차이를 바르게 설명한 것은 무엇인가요?",choices:["해시계는 물의 흐름을, 물시계는 그림자를 이용한다.","해시계는 햇빛을, 물시계는 물의 흐름을 이용한다.","두 도구 모두 전기를 이용한다.","두 도구 모두 밤에만 사용할 수 있다."],answer:1,explain:"해시계는 그림자의 위치와 길이를, 물시계는 물이 흐르거나 차오르는 모습을 이용합니다."}],
+technology:[{q:"폐지와 유리병의 재활용 방법을 구체적으로 제시한 까닭은 무엇인가요?",choices:["재활용은 재료에 따라 처리 과정이 다르다는 점을 보여 주기 위해","모든 쓰레기를 같은 방법으로 처리할 수 있음을 보이기 위해","재활용에는 분류 과정이 필요 없음을 설명하기 위해","유리병이 종이로 바뀐다는 점을 강조하기 위해"],answer:0,explain:"폐지는 물에 풀어 섬유를 분리하고, 유리병은 종류에 따라 분류해 녹이는 등 재료별 처리 방법이 다릅니다."}]
+};
+for(const lesson of koreanLessons){lesson.questions.push(...(reasoningKoreanQuestions[lesson.id]??[]));}
 
 type KoreanAttempt = {id:string;lessonId:string;title:string;category:string;date:string;score:number;total:number;answers:number[];wrong:number[]};
 const HISTORY_KEY="baeeumon-korean-history-v1";
@@ -270,6 +278,11 @@ sentenceBank.push(...[
 {sentence:"A small seed can grow into a large tree.",translation:"작은 씨앗은 큰 나무로 자랄 수 있다.",kind:"문장 해석",question:"문장의 알맞은 해석은?",choices:["작은 씨앗은 큰 나무로 자랄 수 있다.","큰 나무는 씨앗을 먹는다.","씨앗은 자라지 않는다.","나무는 작은 씨앗을 만들 수 없다."],answer:0,explain:"can은 '~할 수 있다', grow into는 '~로 자라다'라는 뜻입니다."},
 {sentence:"The museum is closed on Mondays, so we will visit it on Tuesday.",translation:"박물관은 월요일에 문을 닫아서 우리는 화요일에 방문할 것이다.",kind:"문장 해석",question:"so가 나타내는 의미는?",choices:["결과","대조","양보","조건"],answer:0,explain:"so는 앞 내용에 따른 결과를 나타내며 '그래서'라는 뜻입니다."},
 {sentence:"People use maps when they travel to new places.",translation:"사람들은 새로운 장소로 여행할 때 지도를 사용한다.",kind:"문장 해석",question:"when이 나타내는 의미는?",choices:["시간","이유","목적","대조"],answer:0,explain:"when은 '~할 때'라는 시간의 의미를 나타냅니다."}
+{sentence:"Although the test was difficult, Mina checked every answer.",translation:"시험이 어려웠지만 미나는 모든 답을 확인했다.",kind:"문장 해석",question:"Although가 나타내는 관계는?",choices:["양보","원인","목적","시간"],answer:0,explain:"Although는 양보의 의미로 해석합니다."},
+{sentence:"The park became cleaner after volunteers picked up the litter.",translation:"자원봉사자들이 쓰레기를 주운 뒤 공원이 더 깨끗해졌다.",kind:"문장 해석",question:"after가 나타내는 의미는?",choices:["시간의 순서","대조","조건","목적"],answer:0,explain:"after는 시간의 순서를 나타냅니다."},
+{sentence:"The machine stops automatically when the door opens.",translation:"문이 열리면 그 기계는 자동으로 멈춘다.",kind:"문장 해석",question:"when절이 나타내는 내용은?",choices:["기계가 멈추는 시점","기계가 만들어진 장소","기계의 크기","기계의 색깔"],answer:0,explain:"when the door opens는 기계가 멈추는 시점을 나타냅니다."},
+{sentence:"Jisu borrowed a book that explains the solar system.",translation:"지수는 태양계를 설명하는 책을 빌렸다.",kind:"문장 구조",question:"that explains the solar system은 무엇을 꾸며 주나요?",choices:["Jisu","borrowed","a book","the solar system"],answer:2,explain:"that 이하의 관계절은 앞에 있는 a book을 꾸며 어떤 책인지 설명합니다."},
+{sentence:"We reused the boxes instead of throwing them away.",translation:"우리는 상자를 버리는 대신 다시 사용했다.",kind:"문장 해석",question:"instead of의 의미는?",choices:["~하는 대신에","~때문에","~한 후에","~에도 불구하고"],answer:0,explain:"instead of는 대체하는 행동을 나타냅니다."}
 
 ]);
 function shuffle<T,>(items:T[]):T[]{const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -348,6 +361,14 @@ const mathBank:MQ[]=([
 ["v7","직육면체의 부피","기본","계산","가로 5 cm, 세로 2 cm, 높이 4 cm인 직육면체의 부피는?",["11","20","40","80"],2,"5 × 2 × 4 = 40 cm³입니다."],
 ["p7","비례식과 비례배분","기본","비례식","4:5 = 20:□에서 □에 알맞은 수는?",["15","20","25","30"],2,"4가 20이 되려면 5배입니다. 5도 5배 하므로 25입니다."]
 ] as [string,string,string,string,string,string[],number,string][]).map(x=>({id:x[0],unit:x[1],level:x[2],kind:x[3],prompt:x[4],choices:x[5],answer:x[6],explain:x[7]}));
+mathBank.push(
+{id:"f8",unit:"분수의 나눗셈",level:"사고력",kind:"문장제",prompt:"주스 3/4 L를 컵 하나에 1/8 L씩 따르면 몇 컵을 채울 수 있나요?",choices:["4컵","5컵","6컵","8컵"],answer:2,explain:"3/4 ÷ 1/8 = 3/4 × 8 = 6이므로 6컵입니다."},
+{id:"d8",unit:"소수의 나눗셈",level:"사고력",kind:"추론",prompt:"어떤 수를 0.4로 나누었더니 2.5입니다. 그 수를 0.2로 나누면 얼마인가요?",choices:["2","4","5","10"],answer:2,explain:"어떤 수는 2.5 × 0.4 = 1입니다. 따라서 1 ÷ 0.2 = 5입니다."},
+{id:"r8",unit:"비와 비율",level:"사고력",kind:"비교",prompt:"전체 80개 중 28개가 빨간색입니다. 빨간색이 아닌 것의 비율은 몇 %인가요?",choices:["35%","45%","65%","72%"],answer:2,explain:"빨간색이 아닌 것은 52개입니다. 52 ÷ 80 = 0.65이므로 65%입니다."},
+{id:"c8",unit:"원의 넓이",level:"사고력",kind:"추론",prompt:"반지름이 4 cm인 원의 넓이는 원주율 3으로 계산합니다. 반지름을 2배로 하면 넓이는 얼마인가요?",choices:["48 cm²","96 cm²","144 cm²","192 cm²"],answer:3,explain:"처음 넓이는 4×4×3=48 cm²입니다. 반지름이 2배면 넓이는 4배이므로 192 cm²입니다."},
+{id:"v8",unit:"직육면체의 부피",level:"사고력",kind:"문장제",prompt:"가로 4 cm, 세로 3 cm, 높이 2 cm인 상자 3개의 부피를 모두 더하면 얼마인가요?",choices:["24 cm³","36 cm³","48 cm³","72 cm³"],answer:3,explain:"상자 하나의 부피는 4×3×2=24 cm³입니다. 3개이므로 72 cm³입니다."},
+{id:"p8",unit:"비례식과 비례배분",level:"사고력",kind:"비례배분",prompt:"연필 56자루를 두 모둠에 3:5로 나누어 줍니다. 더 많이 받는 모둠은 몇 자루를 받나요?",choices:["21자루","28자루","35자루","40자루"],answer:2,explain:"비의 합은 8이고 한 부분은 56÷8=7입니다. 더 많이 받는 모둠은 5부분이므로 35자루입니다."}
+);
 type MathAttempt={id:string;date:string;unit:string;score:number;total:number;wrong:string[];questionIds:string[]};
 const MATH_KEY="baeeumon-math-history-v1";
 function MathLearningRoom(){
