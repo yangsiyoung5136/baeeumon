@@ -509,7 +509,7 @@ export default function Home() {
             </div>
           )}
         </section>
-        <footer>배움ON <span>·</span> 매일 한 걸음, 스스로 배우는 힘 <span className="footer-note">학습 기록은 현재 사용 중인 브라우저에 저장됩니다.</span></footer>
+        <footer>배움ON <span>·</span> 매일 한 걸음, 스스로 배우는 힘 <span>·</span> <a href="/privacy">개인정보 및 기록 안내</a><span className="footer-note">학습 기록은 현재 사용 중인 브라우저에 저장됩니다.</span></footer>
         </>}
       </section>
     </main>
