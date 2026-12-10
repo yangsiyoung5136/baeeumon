@@ -265,9 +265,9 @@ const sentenceBank=[
 {sentence:"Please speak slowly so that everyone can understand.",translation:"모두가 이해할 수 있도록 천천히 말해 주세요.",kind:"문장 해석",question:"so that이 나타내는 의미는?",choices:["목적","대조","원인","시간"],answer:0,explain:"so that은 목적을 나타내며 '~할 수 있도록'이라는 뜻입니다."},
 {sentence:"The students are excited about the science project.",translation:"학생들은 과학 프로젝트에 대해 신이 나 있다.",kind:"문장 구조",question:"주어는 무엇인가요?",choices:["The students","are","excited","the science project"],answer:0,explain:"The students가 상태의 주체이므로 주어입니다."},
 {sentence:"My grandmother grows vegetables in her garden.",translation:"우리 할머니는 정원에서 채소를 기르신다.",kind:"문장 구조",question:"목적어는 무엇인가요?",choices:["My grandmother","grows","vegetables","in her garden"],answer:2,explain:"vegetables는 동사 grows의 대상이므로 목적어입니다."},
-{sentence:"After the rain stopped, the children went outside.",translation:"비가 그친 후 아이들은 밖으로 나갔다.",kind:"문장 해석",question:"After가 나타내는 의미는?",choices:["~한 후에","~하기 전에","~때문에","~에도 불구하고"],answer:0,explain:"After는 시간의 순서를 나타내며 '~한 후에'라는 뜻입니다."}
+{sentence:"After the rain stopped, the children went outside.",translation:"비가 그친 후 아이들은 밖으로 나갔다.",kind:"문장 해석",question:"After가 나타내는 의미는?",choices:["~한 후에","~하기 전에","~때문에","~에도 불구하고"],answer:0,explain:"After는 시간의 순서를 나타내며 '~한 후에'라는 뜻입니다."},
 ];
-sentenceBank.push(...[
+sentenceBank.push(
 {sentence:"The students planted flowers beside the school gate.",translation:"학생들은 학교 정문 옆에 꽃을 심었다.",kind:"문장 해석",question:"beside가 나타내는 의미는?",choices:["~옆에","~때문에","~동안","~보다"],answer:0,explain:"beside는 위치를 나타내며 '~옆에'라는 뜻입니다."},
 {sentence:"If we save water, we can protect the environment.",translation:"물을 절약하면 환경을 보호할 수 있다.",kind:"문장 해석",question:"조건을 나타내는 부분은?",choices:["If we save water","we can protect","the environment","protect"],answer:0,explain:"If we save water가 '~물을 절약하면'이라는 조건을 나타냅니다."},
 {sentence:"The book on the desk belongs to my sister.",translation:"책상 위에 있는 책은 내 여동생의 것이다.",kind:"문장 구조",question:"on the desk가 꾸며 주는 말은?",choices:["The book","belongs","my sister","to"],answer:0,explain:"on the desk는 책의 위치를 설명하며 The book을 꾸며 줍니다."},
@@ -277,14 +277,14 @@ sentenceBank.push(...[
 {sentence:"We were tired, but we finished the project.",translation:"우리는 피곤했지만 프로젝트를 끝냈다.",kind:"문장 해석",question:"but이 나타내는 관계는?",choices:["대조","원인","시간","목적"],answer:0,explain:"but은 앞뒤 내용을 대조하며 '하지만'이라는 뜻입니다."},
 {sentence:"A small seed can grow into a large tree.",translation:"작은 씨앗은 큰 나무로 자랄 수 있다.",kind:"문장 해석",question:"문장의 알맞은 해석은?",choices:["작은 씨앗은 큰 나무로 자랄 수 있다.","큰 나무는 씨앗을 먹는다.","씨앗은 자라지 않는다.","나무는 작은 씨앗을 만들 수 없다."],answer:0,explain:"can은 '~할 수 있다', grow into는 '~로 자라다'라는 뜻입니다."},
 {sentence:"The museum is closed on Mondays, so we will visit it on Tuesday.",translation:"박물관은 월요일에 문을 닫아서 우리는 화요일에 방문할 것이다.",kind:"문장 해석",question:"so가 나타내는 의미는?",choices:["결과","대조","양보","조건"],answer:0,explain:"so는 앞 내용에 따른 결과를 나타내며 '그래서'라는 뜻입니다."},
-{sentence:"People use maps when they travel to new places.",translation:"사람들은 새로운 장소로 여행할 때 지도를 사용한다.",kind:"문장 해석",question:"when이 나타내는 의미는?",choices:["시간","이유","목적","대조"],answer:0,explain:"when은 '~할 때'라는 시간의 의미를 나타냅니다."}
+{sentence:"People use maps when they travel to new places.",translation:"사람들은 새로운 장소로 여행할 때 지도를 사용한다.",kind:"문장 해석",question:"when이 나타내는 의미는?",choices:["시간","이유","목적","대조"],answer:0,explain:"when은 '~할 때'라는 시간의 의미를 나타냅니다."},
 {sentence:"Although the test was difficult, Mina checked every answer.",translation:"시험이 어려웠지만 미나는 모든 답을 확인했다.",kind:"문장 해석",question:"Although가 나타내는 관계는?",choices:["양보","원인","목적","시간"],answer:0,explain:"Although는 양보의 의미로 해석합니다."},
 {sentence:"The park became cleaner after volunteers picked up the litter.",translation:"자원봉사자들이 쓰레기를 주운 뒤 공원이 더 깨끗해졌다.",kind:"문장 해석",question:"after가 나타내는 의미는?",choices:["시간의 순서","대조","조건","목적"],answer:0,explain:"after는 시간의 순서를 나타냅니다."},
 {sentence:"The machine stops automatically when the door opens.",translation:"문이 열리면 그 기계는 자동으로 멈춘다.",kind:"문장 해석",question:"when절이 나타내는 내용은?",choices:["기계가 멈추는 시점","기계가 만들어진 장소","기계의 크기","기계의 색깔"],answer:0,explain:"when the door opens는 기계가 멈추는 시점을 나타냅니다."},
 {sentence:"Jisu borrowed a book that explains the solar system.",translation:"지수는 태양계를 설명하는 책을 빌렸다.",kind:"문장 구조",question:"that explains the solar system은 무엇을 꾸며 주나요?",choices:["Jisu","borrowed","a book","the solar system"],answer:2,explain:"that 이하의 관계절은 앞에 있는 a book을 꾸며 어떤 책인지 설명합니다."},
 {sentence:"We reused the boxes instead of throwing them away.",translation:"우리는 상자를 버리는 대신 다시 사용했다.",kind:"문장 해석",question:"instead of의 의미는?",choices:["~하는 대신에","~때문에","~한 후에","~에도 불구하고"],answer:0,explain:"instead of는 대체하는 행동을 나타냅니다."}
 
-]);
+);
 function shuffle<T,>(items:T[]):T[]{const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function makeWordQuestions(kind:string,count:number):EnglishQuestion[]{return shuffle(englishWords).slice(0,count).map((w,i)=>{const distractors=shuffle(englishWords.filter(x=>x.word!==w.word&&x.topic!==w.topic)).slice(0,3);const opts=shuffle([{text:kind==="영어 → 한국어"?w.meaning:w.word,correct:true},...distractors.map(x=>({text:kind==="영어 → 한국어"?x.meaning:x.word,correct:false}))]);return{id:"word-"+w.word+"-"+i,unit:"단어",kind:kind,prompt:kind==="영어 → 한국어"?"'"+w.word+"'의 뜻으로 알맞은 것은?":"'"+w.meaning+"'에 해당하는 영어 단어는?",choices:opts.map(x=>x.text),answer:opts.findIndex(x=>x.correct),explain:w.word+"는 '"+w.meaning+"'라는 뜻입니다. ("+w.topic+" 주제 · "+(w.level===1?"기초":w.level===2?"보통":"도전")+")"};});}
 function makeSentenceQuestions(count:number):EnglishQuestion[]{return shuffle(sentenceBank).slice(0,count).map((s,i)=>({id:"sentence-"+i+"-"+s.sentence,unit:"문장",kind:s.kind,prompt:"'"+s.sentence+"'\n"+s.question,choices:s.choices,answer:s.answer,explain:s.explain+"\n해석: "+s.translation}));}
